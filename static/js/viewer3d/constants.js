@@ -5,13 +5,18 @@ export const RELATION_COLORS = {
     '1': 0xfe4d2a,  // enemy
 };
 
-// 艦種別の簡易寸法（メートル、実寸ベース。見た目上はSHIP_SCALEで拡大する）
+// 艦種別の簡易寸法（メートル）。艦種アイコン（ship_icons/）の実ピクセルを解析すると
+// 幅:長さがおよそ0.5:1と、実寸の艦影（0.15〜0.35程度）よりかなり幅広に誇張されている
+// ことが判明した。「駆逐艦が細すぎる」というフィードバックを受け、アイコンの比率に
+// 近づけて幅を拡張した（AirCarrierは評判が良かったため元の比率のまま）。
+// 巡洋艦と戦艦は「太さの違いはなし、もしくは戦艦がわずかに大きい程度」という
+// フィードバックにより、幅をほぼ同じ（戦艦がわずかに広い）にした
 export const SPECIES_DIMS = {
-    Destroyer: { width: 4, height: 6, length: 20 },
-    Cruiser: { width: 6, height: 8, length: 26 },
-    Battleship: { width: 8, height: 11, length: 32 },
+    Destroyer: { width: 10, height: 6, length: 20 },
+    Cruiser: { width: 13, height: 8, length: 26 },
+    Battleship: { width: 14, height: 11, length: 32 },
     AirCarrier: { width: 12, height: 9, length: 34 },
-    Submarine: { width: 4, height: 4, length: 18 },
+    Submarine: { width: 9, height: 4, length: 18 },
 };
 
 export const OFFMAP_SENTINEL_X = -2500;
@@ -43,6 +48,15 @@ export const LAND_COLOR_WATER_BLEND_RATIO = 0.15;
 export const AMBIENT_LIGHT_INTENSITY = 1.1;
 export const SUN_LIGHT_INTENSITY = 1.6;
 export const HEMI_LIGHT_INTENSITY = 0.5;
+
+// 巡洋艦/戦艦の識別帯（喫水線塗装のような黒い帯を船体に巻く）。船体から浮かせた別パーツ
+// にすると「浮いた箱」に見えるとのフィードバックだったため、高さは船体とほぼ同じ
+// （Zファイティング回避のためBAND_HEIGHT_FACTORぶんだけわずかに高い）にし、
+// 幅もBAND_WIDTH_FACTOR分だけごくわずかに広げるに留め、暗い色で塗装のように見せる
+export const BAND_COLOR = 0x1c1c1c;
+export const BAND_WIDTH_FACTOR = 1.05;
+export const BAND_HEIGHT_FACTOR = 1.02;
+export const BAND_LENGTH_RATIO = 0.06; // 艦の全長に対する帯の太さ(長さ方向)の比率
 
 // 艦の表示スケール。5.5倍→3.0倍でもまだ大きいとのフィードバックのため、
 // 艦種の見分けやすさより「まず実寸に近い1倍を基準に見てみる」方針に転換した

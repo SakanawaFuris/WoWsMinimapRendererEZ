@@ -4,6 +4,10 @@ import {
     SPECIES_DIMS,
     SPECIES_ABBR,
     SPECIES_BADGE_COLOR,
+    BAND_COLOR,
+    BAND_WIDTH_FACTOR,
+    BAND_HEIGHT_FACTOR,
+    BAND_LENGTH_RATIO,
     SHIP_SCALE,
     SHIP_DYNAMIC_SCALE_ENABLED,
     SHIP_DYNAMIC_SCALE_REF_DISTANCE,
@@ -15,6 +19,8 @@ import {
     HPBAR_Y_OFFSET,
 } from './constants.js';
 
+const BAND_MATERIAL = new THREE.MeshStandardMaterial({ color: BAND_COLOR, roughness: 0.8, metalness: 0 });
+
 const DEFAULT_DIMS = SPECIES_DIMS.Cruiser;
 
 function box(w, h, d, x, y, z, material) {
@@ -23,92 +29,167 @@ function box(w, h, d, x, y, z, material) {
     return mesh;
 }
 
-function cylinder(radiusTop, radiusBottom, h, x, y, z, material) {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radiusTop, radiusBottom, h, 12), material);
-    mesh.position.set(x, y, z);
-    return mesh;
+/**
+ * 2D多角形(points: [[x,y], ...]、yは艦首方向がプラス)を厚みthicknessで押し出した
+ * 平板メッシュを作る。y座標がそのままローカル-Zにマップされるので、艦首を+yに置けば
+ * updateShipTransformのyaw規約（ローカル前方=-Z）と自然に一致する。
+ * 押し出し方向(深さ)はローカルYになり、板はy=0(喫水線)からy=thicknessまでの厚みを持つ。
+ */
+function extrudeFlatShape(points, thickness, material) {
+    const shape = new THREE.Shape();
+    shape.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) {
+        shape.lineTo(points[i][0], points[i][1]);
+    }
+    shape.closePath();
+    const geometry = new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false });
+    geometry.rotateX(-Math.PI / 2);
+    return new THREE.Mesh(geometry, material);
 }
 
-// 艦種ごとに上から見て判別できるシルエットにする（艦種識別対策）。
+// 艦種ごとにWoWSのミニマップ艦種マーカー（renderer/resources/ship_icons/配下のアイコン、
+// 実ピクセルを解析して輪郭を再現）を模した平板形状にする。上から見たときの見分けやすさを
+// 2Dアイコンそのものに合わせることで、艦種識別を確実にする狙い。
 // ローカル座標では船首が -Z を向く（updateShipTransformのyaw規約と対応）。
 
+// 駆逐艦: 先端から一直線に末端幅まで広がるシンプルな三角形
 function buildDestroyer(dims, material) {
     const group = new THREE.Group();
-    const hullH = dims.height * 0.6;
-    group.add(box(dims.width * 0.7, hullH, dims.length * 0.92, 0, hullH / 2, 0, material));
-    group.add(cylinder(dims.width * 0.14, dims.width * 0.18, dims.height * 1.1,
-        0, hullH + dims.height * 0.55, dims.length * 0.05, material));
-    group.add(box(dims.width * 0.4, dims.height * 0.5, dims.length * 0.12,
-        0, hullH + dims.height * 0.25, dims.length * 0.28, material));
-    const bowLength = dims.length * 0.3;
-    const bow = new THREE.Mesh(new THREE.ConeGeometry(dims.width * 0.4, bowLength, 4), material);
-    bow.rotation.x = -Math.PI / 2;
-    bow.rotation.y = Math.PI / 4;
-    bow.position.set(0, hullH / 2, -(dims.length / 2 + bowLength / 2 - dims.length * 0.05));
-    group.add(bow);
+    const halfW = dims.width * 0.5;
+    const halfL = dims.length * 0.5;
+    const thickness = dims.height * 0.35;
+    const points = [
+        [0, halfL],
+        [halfW, -halfL],
+        [-halfW, -halfL],
+    ];
+    group.add(extrudeFlatShape(points, thickness, material));
     return group;
 }
 
+// 喫水線塗装のような黒い帯をcount本、船体に巻く。船体から浮かせた別パーツにすると
+// 「浮いた箱」に見えるとのフィードバックだったため、高さは船体とほぼ同じ
+// （BAND_HEIGHT_FACTOR分だけZファイティング回避のためわずかに高い）にし、
+// 幅もBAND_WIDTH_FACTOR分だけごくわずかに広げるに留め、暗い色の別マテリアルで
+// 「塗装されている」ように見せる（船体色は引き続き陣営色のまま）。
+// bowBaseLocalZ/bodyLengthはローカルZ座標系（extrudeFlatShapeと同じ、艦首=-Z）で渡すこと。
+function addPaintBands(group, dims, hullThickness, bowBaseLocalZ, bodyLength, count) {
+    const bandWidth = dims.width * BAND_WIDTH_FACTOR;
+    const bandThickness = hullThickness * BAND_HEIGHT_FACTOR;
+    const bandLength = dims.length * BAND_LENGTH_RATIO;
+    for (let i = 0; i < count; i++) {
+        const t = (i + 1) / (count + 1);
+        const z = bowBaseLocalZ + bodyLength * t;
+        group.add(box(bandWidth, bandThickness, bandLength, 0, bandThickness * 0.5, z, BAND_MATERIAL));
+    }
+}
+
+// 巡洋艦: 先端の三角柱＋矩形の船体（アイコンの艦首/船体の分割構成を再現）＋黒い帯1本
 function buildCruiser(dims, material) {
     const group = new THREE.Group();
-    const hullH = dims.height * 0.75;
-    group.add(box(dims.width * 0.85, hullH, dims.length * 0.94, 0, hullH / 2, 0, material));
-    group.add(box(dims.width * 0.45, dims.height * 0.6, dims.length * 0.18,
-        0, hullH + dims.height * 0.3, dims.length * 0.05, material));
-    group.add(cylinder(dims.width * 0.16, dims.width * 0.2, dims.height * 1.2,
-        -dims.width * 0.05, hullH + dims.height * 0.6, dims.length * 0.18, material));
-    group.add(cylinder(dims.width * 0.16, dims.width * 0.2, dims.height * 1.2,
-        dims.width * 0.05, hullH + dims.height * 0.6, dims.length * 0.4, material));
-    group.add(box(dims.width * 0.35, dims.height * 0.35, dims.length * 0.15,
-        0, hullH + dims.height * 0.18, -dims.length * 0.32, material));
-    group.add(box(dims.width * 0.3, dims.height * 0.3, dims.length * 0.12,
-        0, hullH + dims.height * 0.15, dims.length * 0.38, material));
+    const halfW = dims.width * 0.5;
+    const halfL = dims.length * 0.5;
+    const hullThickness = dims.height * 0.4;
+    const bowLength = dims.length * 0.32;
+    // bowBackShapeY: extrudeFlatShape用の2D形状座標（艦首方向が+Y）。
+    // bowBaseLocalZ: 同じ位置をローカルZ座標（艦首方向が-Z）で表したもの＝-bowBackShapeY。
+    // box()は形状座標系の変換を経由しないため、ローカルZは必ずこちらを使うこと
+    // （以前ここでbowBackShapeYをそのままローカルZとして使ってしまい、船体ボックスが
+    // 艦首側に丸ごとずれて三角形の艦首と重なり、見た目上「艦首が消えた」バグがあった）。
+    const bowBackShapeY = halfL - bowLength;
+    const bowBaseLocalZ = -bowBackShapeY;
+    const bodyLength = dims.length - bowLength;
+
+    const bowPoints = [
+        [0, halfL],
+        [halfW, bowBackShapeY],
+        [-halfW, bowBackShapeY],
+    ];
+    group.add(extrudeFlatShape(bowPoints, hullThickness, material));
+    group.add(box(dims.width, hullThickness, bodyLength,
+        0, hullThickness * 0.5, bowBaseLocalZ + bodyLength * 0.5, material));
+
+    addPaintBands(group, dims, hullThickness, bowBaseLocalZ, bodyLength, 1);
     return group;
 }
 
+// 戦艦: 巡洋艦とほぼ同じ幅（わずかに幅広）の三角柱＋矩形の船体＋黒い帯2本
+// （帯の本数の違いで巡洋艦との判別をつける）
 function buildBattleship(dims, material) {
     const group = new THREE.Group();
-    const hullH = dims.height * 0.85;
-    group.add(box(dims.width, hullH, dims.length * 0.95, 0, hullH / 2, 0, material));
-    group.add(box(dims.width * 0.55, dims.height * 0.9, dims.length * 0.2,
-        0, hullH + dims.height * 0.45, dims.length * 0.02, material));
-    // 主砲塔（艦首2基・艦尾1基、大型化して視認しやすくする）
-    group.add(box(dims.width * 0.4, dims.height * 0.35, dims.length * 0.14,
-        0, hullH + dims.height * 0.18, -dims.length * 0.36, material));
-    group.add(box(dims.width * 0.4, dims.height * 0.45, dims.length * 0.14,
-        0, hullH + dims.height * 0.28, -dims.length * 0.22, material));
-    group.add(box(dims.width * 0.4, dims.height * 0.35, dims.length * 0.14,
-        0, hullH + dims.height * 0.18, dims.length * 0.34, material));
-    group.add(cylinder(dims.width * 0.18, dims.width * 0.22, dims.height * 1.1,
-        0, hullH + dims.height * 0.6, dims.length * 0.2, material));
+    const halfW = dims.width * 0.5;
+    const halfL = dims.length * 0.5;
+    const hullThickness = dims.height * 0.45;
+    const bowLength = dims.length * 0.3;
+    const bowBackShapeY = halfL - bowLength;
+    const bowBaseLocalZ = -bowBackShapeY;
+    const bodyLength = dims.length - bowLength;
+
+    const bowPoints = [
+        [0, halfL],
+        [halfW, bowBackShapeY],
+        [-halfW, bowBackShapeY],
+    ];
+    group.add(extrudeFlatShape(bowPoints, hullThickness, material));
+    group.add(box(dims.width, hullThickness, bodyLength,
+        0, hullThickness * 0.5, bowBaseLocalZ + bodyLength * 0.5, material));
+
+    addPaintBands(group, dims, hullThickness, bowBaseLocalZ, bodyLength, 2);
     return group;
 }
 
+// 空母: 艦首寄りの短い三角形（艦橋/アイランド）＋その後方に中央で分かれた2本の矩形（飛行甲板）
 function buildAirCarrier(dims, material) {
     const group = new THREE.Group();
-    const hullH = dims.height * 0.5;
-    // 甲板全体を平らな長方形にして艦種を明確に分離する（主砲塔なし）
-    group.add(box(dims.width, hullH, dims.length, 0, hullH / 2, 0, material));
-    group.add(box(dims.width * 0.98, dims.height * 0.12, dims.length * 0.98,
-        0, hullH + dims.height * 0.06, 0, material));
-    // 艦橋（アイランド）を右舷側にオフセットして配置
-    group.add(box(dims.width * 0.14, dims.height * 0.9, dims.length * 0.18,
-        dims.width * 0.36, hullH + dims.height * 0.5, dims.length * 0.05, material));
+    const halfW = dims.width * 0.5;
+    const halfL = dims.length * 0.5;
+    const thickness = dims.height * 0.3;
+
+    const islandBackY = halfL - dims.length * 0.35;
+    const islandPoints = [
+        [0, halfL],
+        [halfW * 0.9, islandBackY],
+        [-halfW * 0.9, islandBackY],
+    ];
+    group.add(extrudeFlatShape(islandPoints, thickness, material));
+
+    const deckFrontY = islandBackY - dims.length * 0.05;
+    const deckBackY = -halfL;
+    const gap = halfW * 0.18;
+    const rightDeckPoints = [
+        [halfW, deckFrontY], [halfW, deckBackY], [gap, deckBackY], [gap, deckFrontY],
+    ];
+    const leftDeckPoints = [
+        [-gap, deckFrontY], [-gap, deckBackY], [-halfW, deckBackY], [-halfW, deckFrontY],
+    ];
+    group.add(extrudeFlatShape(rightDeckPoints, thickness, material));
+    group.add(extrudeFlatShape(leftDeckPoints, thickness, material));
     return group;
 }
 
+// 潜水艦: 駆逐艦よりずんぐりした短い三角形の船体＋隙間を空けた後方の旗（矩形）
 function buildSubmarine(dims, material) {
     const group = new THREE.Group();
-    const hullH = dims.height * 0.55;
-    const hull = new THREE.Mesh(
-        new THREE.CylinderGeometry(dims.width * 0.42, dims.width * 0.42, dims.length * 0.85, 10),
-        material
-    );
-    hull.rotation.x = Math.PI / 2;
-    hull.position.set(0, hullH, 0);
-    group.add(hull);
-    group.add(box(dims.width * 0.3, dims.height * 0.6, dims.length * 0.12,
-        0, hullH + dims.height * 0.4, dims.length * 0.02, material));
+    const halfW = dims.width * 0.5;
+    const halfL = dims.length * 0.5;
+    const thickness = dims.height * 0.3;
+
+    const bodyBackY = halfL - dims.length * 0.65;
+    const bodyPoints = [
+        [0, halfL],
+        [halfW, bodyBackY],
+        [-halfW, bodyBackY],
+    ];
+    group.add(extrudeFlatShape(bodyPoints, thickness, material));
+
+    const flagFrontY = bodyBackY - dims.length * 0.12;
+    const flagBackY = -halfL;
+    // 旗の幅は三角形の一番太いところ（船体の最大幅）と同じにする
+    const flagPoints = [
+        [halfW, flagFrontY], [halfW, flagBackY],
+        [-halfW, flagBackY], [-halfW, flagFrontY],
+    ];
+    group.add(extrudeFlatShape(flagPoints, thickness, material));
     return group;
 }
 
