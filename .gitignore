@@ -12,6 +12,9 @@ videos/*.mp4
 static/videos/*.mp4
 static/videos/*.avi
 
+# タイムラインJSON（3Dビューア用）
+timelines/*.json
+
 # IDE
 .vscode/
 .idea/
@@ -52,3 +55,6 @@ logs/
 
 # GitHub PAT（絶対にコミットしない）
 github_pat.txt
+
+# テスト用リプレイ
+test_replays/

@@ -58,6 +58,12 @@ body {
     font-weight: 400;
 }
 
+.btn-viewer3d-link {
+    display: inline-block;
+    margin-top: 16px;
+    text-decoration: none;
+}
+
 /* カード共通スタイル */
 .card {
     background: rgba(20, 40, 60, 0.85);

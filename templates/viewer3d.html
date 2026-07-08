@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3Dビューア（実験的） - WoWs Minimap Renderer EZ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/viewer3d.css') }}">
+</head>
+<body>
+    <div class="container viewer3d-container">
+        <div class="header">
+            <h1>🧊 3Dビューア（実験的）</h1>
+            <p>リプレイファイルから戦闘を3D再生</p>
+            <a href="./" class="btn btn-secondary btn-back">← 動画生成に戻る</a>
+        </div>
+
+        <div id="uploadSection" class="upload-section card">
+            <h2>リプレイファイルを選択</h2>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="file-input-wrapper">
+                    <label for="replayFile" class="file-label">
+                        ファイルを選択
+                    </label>
+                    <input type="file" id="replayFile" name="replay_file" accept=".wowsreplay" required>
+                </div>
+                <p id="fileName" class="file-name"></p>
+                <button type="submit" class="btn btn-primary">3Dタイムラインを生成</button>
+            </form>
+        </div>
+
+        <div id="progressSection" class="progress-section card hidden">
+            <h2>処理中</h2>
+            <p id="progressText" class="progress-text">処理を開始しています...</p>
+        </div>
+
+        <div id="errorSection" class="error-section card hidden">
+            <h2>エラーが発生しました</h2>
+            <div id="errorMessage" class="error-message"></div>
+            <button id="errorResetBtn" class="btn btn-secondary">やり直す</button>
+        </div>
+
+        <div id="webglWarningSection" class="webgl-warning-section card hidden">
+            <h2>この端末では3Dビューアを利用できません</h2>
+            <p>お使いのブラウザまたは端末がWebGLに対応していないため、3D表示を開始できません。</p>
+            <p>ブラウザの更新、ハードウェアアクセラレーションの有効化、または別の端末でお試しください。</p>
+            <a href="./" class="btn btn-secondary">動画生成に戻る</a>
+        </div>
+
+        <div id="viewerSection" class="viewer-section card hidden">
+            <div id="canvasContainer" class="canvas-container"></div>
+            <div class="playback-controls">
+                <button id="playPauseBtn" class="btn btn-primary">再生</button>
+                <input type="range" id="seekBar" min="0" max="1" value="0" class="seek-bar">
+                <span id="timeText" class="time-text">0:00 / 0:00</span>
+                <select id="speedSelect" class="speed-select">
+                    <option value="0.5">0.5x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="2">2x</option>
+                    <option value="4">4x</option>
+                    <option value="8">8x</option>
+                    <option value="16">16x</option>
+                </select>
+                <button id="cameraModeBtn" class="btn btn-secondary">カメラ: 固定俯瞰</button>
+                <button id="backBtn" class="btn btn-secondary">別のリプレイを読む</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="{{ url_for('static', filename='js/viewer3d/main.js') }}"></script>
+</body>
+</html>

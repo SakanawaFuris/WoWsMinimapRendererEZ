@@ -39,6 +39,8 @@ app = Flask(__name__,
 app.config['SECRET_KEY'] = 'your-secret-key-here'
 # 動画は実行ファイルと同じ場所に保存（書き込み可能）
 app.config['UPLOAD_FOLDER'] = os.path.join(EXE_DIR, 'videos')
+# タイムラインJSON（3Dビューア用）も実行ファイルと同じ場所に保存
+app.config['TIMELINE_FOLDER'] = os.path.join(EXE_DIR, 'timelines')
 
 # サブパスが設定されている場合、SCRIPT_NAMEミドルウェアを適用
 # これによりurl_for('static', ...)が正しいパスを生成する
@@ -61,9 +63,12 @@ socketio = SocketIO(app, cors_allowed_origins="*", async_mode='threading', path=
 
 # 動画保存ディレクトリの確保
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+os.makedirs(app.config['TIMELINE_FOLDER'], exist_ok=True)
 
 # ジョブの状態を保存する辞書
 job_status = {}
+# タイムラインJSON生成ジョブの状態を保存する辞書（3Dビューア用、動画ジョブとは独立）
+timeline_job_status = {}
 
 # 更新関連の設定
 GITHUB_API_BASE = "https://api.github.com/repos/WoWs-Builder-Team/minimap_renderer"
@@ -346,6 +351,11 @@ def index():
     """メイン画面を表示"""
     return render_template('index.html', socket_io_path=_socketio_path)
 
+@app.route('/viewer3d')
+def viewer3d():
+    """3Dビューア画面を表示（実験的機能）"""
+    return render_template('viewer3d.html')
+
 def process_video(job_id, temp_replay_path, video_path, video_filename):
     """動画生成処理を別スレッドで実行"""
     import logging
@@ -549,6 +559,92 @@ def serve_video(filename):
         return send_file(video_path, mimetype='video/mp4')
     else:
         return jsonify({'error': 'ファイルが見つかりません'}), 404
+
+def process_timeline(job_id, temp_replay_path, timeline_path, timeline_filename):
+    """リプレイファイルを3Dビューア用タイムラインJSONに変換する処理を別スレッドで実行"""
+    try:
+        from timeline_export import export_replay
+        export_replay(temp_replay_path, timeline_path)
+        timeline_job_status[job_id] = {
+            'status': 'complete',
+            'timeline_url': f'{SUBPATH}/timelines/{timeline_filename}',
+        }
+    except Exception as e:
+        import traceback
+        import logging
+        error_detail = traceback.format_exc()
+        logging.error(f'Error in process_timeline: {error_detail}')
+        timeline_job_status[job_id] = {
+            'status': 'error',
+            'error': f'{str(e)}\n\n詳細:\n{error_detail}',
+        }
+    finally:
+        if os.path.exists(temp_replay_path):
+            os.unlink(temp_replay_path)
+
+@app.route('/api/timeline', methods=['POST'])
+def upload_timeline():
+    """リプレイファイルをアップロードしてタイムラインJSONを生成（3Dビューア用）"""
+    if 'replay_file' not in request.files:
+        return jsonify({'error': 'ファイルが選択されていません'}), 400
+
+    file = request.files['replay_file']
+    if file.filename == '':
+        return jsonify({'error': 'ファイルが選択されていません'}), 400
+
+    if not file.filename.endswith('.wowsreplay'):
+        return jsonify({'error': 'リプレイファイル (.wowsreplay) を選択してください'}), 400
+
+    temp_replay = tempfile.NamedTemporaryFile(delete=False, suffix='.wowsreplay')
+    file.save(temp_replay.name)
+
+    job_id = str(int(time.time() * 1000))
+    timeline_filename = f'timeline_{job_id}.json'
+    timeline_path = os.path.join(app.config['TIMELINE_FOLDER'], timeline_filename)
+
+    timeline_job_status[job_id] = {'status': 'processing'}
+
+    thread = Thread(
+        target=process_timeline,
+        args=(job_id, temp_replay.name, timeline_path, timeline_filename),
+    )
+    thread.daemon = True
+    thread.start()
+
+    return jsonify({'success': True, 'job_id': job_id})
+
+@app.route('/api/timeline/<job_id>')
+def get_timeline_status(job_id):
+    """タイムラインJSON生成ジョブのステータスを取得"""
+    if job_id in timeline_job_status:
+        return jsonify(timeline_job_status[job_id])
+    else:
+        return jsonify({'error': 'ジョブが見つかりません'}), 404
+
+@app.route('/timelines/<filename>')
+def serve_timeline(filename):
+    """タイムラインJSONファイルを配信"""
+    timeline_path = os.path.join(app.config['TIMELINE_FOLDER'], filename)
+    if os.path.exists(timeline_path):
+        return send_file(timeline_path, mimetype='application/json')
+    else:
+        return jsonify({'error': 'ファイルが見つかりません'}), 404
+
+@app.route('/api/minimap/<map_name>')
+def serve_minimap(map_name):
+    """3D地形生成用にマップのminimap.pngを配信"""
+    import io
+    from renderer.resman import ResourceManager
+
+    try:
+        resman = ResourceManager('')
+        image = resman.load_image('minimap.png', path=f'spaces.{map_name}')
+        buf = io.BytesIO()
+        image.save(buf, format='PNG')
+        buf.seek(0)
+        return send_file(buf, mimetype='image/png')
+    except Exception:
+        return jsonify({'error': 'マップ画像が見つかりません'}), 404
 
 def open_browser():
     """ブラウザを自動的に開く"""
