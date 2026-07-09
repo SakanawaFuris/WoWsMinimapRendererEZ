@@ -5,6 +5,14 @@ export const RELATION_COLORS = {
     '1': 0xfe4d2a,  // enemy
 };
 
+// 生存中だが未検知（＝現在の実座標を表示すべきでない）艦は、最終目撃位置に固定した
+// 「ゴーストマーカー」として表示する（実ゲームクライアントのミニマップの挙動を再現。
+// 2Dレンダラー本体は未検知になった瞬間に艦を消す実装だったため、これは2D側からの
+// 移植ではなく3D独自の新規実装）。白に近い色は自艦（relation=-1、白）と紛らわしいとの
+// フィードバックにより、はっきり区別できる灰色にした
+export const GHOST_COLOR = 0x808080;
+export const GHOST_OPACITY = 0.35;
+
 // 艦種別の簡易寸法（メートル）。艦種アイコン（ship_icons/）の実ピクセルを解析すると
 // 幅:長さがおよそ0.5:1と、実寸の艦影（0.15〜0.35程度）よりかなり幅広に誇張されている
 // ことが判明した。「駆逐艦が細すぎる」というフィードバックを受け、アイコンの比率に
@@ -87,9 +95,14 @@ export const SPECIES_BADGE_COLOR = {
     AirCarrier: '#ba68c8',
     Submarine: '#90a4ae',
 };
-export const HPBAR_WIDTH = 22;
-export const HPBAR_HEIGHT = 3;
-export const HPBAR_Y_OFFSET = 26;
+// HPバーは艦名ラベル(34)のすぐ下ではなく船体のすぐ上に表示する（船体の厚みは3〜5程度）。
+// 「名前とほぼ同じ位置でほとんど見えない」というフィードバックにより、ラベルから
+// 明確に切り離して船体に乗っているように見せた。さらに「小さすぎる」とのフィードバックで
+// 長さを5倍・太さを2倍に拡大した
+export const HPBAR_WIDTH = 110;
+export const HPBAR_HEIGHT = 6;
+export const HPBAR_Y_OFFSET = 7.5;
+export const HPBAR_BORDER_COLOR = 'rgba(255, 255, 255, 0.9)';
 
 // 再生速度の選択肢
 export const PLAYBACK_SPEEDS = [0.5, 1, 2, 4, 8, 16];
@@ -133,9 +146,15 @@ export const TORPEDO_LENGTH = 10;
 export const TORPEDO_TRAIL_LENGTH = 24; // 進行方向後方に伸ばす航跡の長さ(m)
 export const TORPEDO_TRAIL_RADIUS = 1.4;
 
-export const SMOKE_POOL_SIZE = 24;
+// 煙幕は2Dレンダラーと同じく「軌跡上の各点に固定半径の円（3DではドームMesh）を1つずつ」
+// 描く方式。SMOKE_POOL_SIZEは煙幕エンティティ数ではなく点（ドーム）の総数の上限
+// （実データで同時最大3エンティティ・合計17点を観測したため余裕を持たせた）
+export const SMOKE_POOL_SIZE = 60;
 export const SMOKE_COLOR = 0xcfd8dc;
 export const SMOKE_OPACITY = 0.45;
+// ドームの高さは煙幕の半径に比例させず、地形（島）の高さを基準にした絶対値にする
+// （「もっと大げさでいい、地形の高さの30%程度」というフィードバックで変更）
+export const SMOKE_DOME_HEIGHT = LAND_HEIGHT * 0.3;
 export const SMOKE_LOOKBACK_SECONDS = 3;
 
 export const FRAG_POOL_SIZE = 12;

@@ -1,7 +1,7 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { OrbitControls } from '../vendor/three/examples/jsm/controls/OrbitControls.js';
 import { buildTerrain } from './terrain.js';
-import { createShipMesh, updateShipTransform, updateShipScale } from './ships.js';
+import { createShipMesh, updateShipTransform, updateShipScale, DEFAULT_DISPLAY_OPTIONS } from './ships.js';
 import { Timeline } from './playback.js';
 import { EffectsManager } from './effects.js';
 import { ActionCameraController } from './actionCamera.js';
@@ -32,6 +32,10 @@ const speedSelect = document.getElementById('speedSelect');
 const timeText = document.getElementById('timeText');
 const cameraModeBtn = document.getElementById('cameraModeBtn');
 const backBtn = document.getElementById('backBtn');
+const labelBadgeToggle = document.getElementById('labelBadgeToggle');
+const labelPlayerNameToggle = document.getElementById('labelPlayerNameToggle');
+const labelShipNameToggle = document.getElementById('labelShipNameToggle');
+const hpGaugeToggle = document.getElementById('hpGaugeToggle');
 
 function isWebGLAvailable() {
     try {
@@ -198,13 +202,43 @@ function initViewer(timeline, minimapImage) {
     const relationById = new Map(timeline.meta.players.map((p) => [p.ship_id, p.relation]));
     const maxHealthById = new Map(timeline.meta.players.map((p) => [p.ship_id, p.max_health || 1]));
 
+    const displayOptions = { ...DEFAULT_DISPLAY_OPTIONS };
+
     const shipMeshes = new Map();
     for (const player of timeline.meta.players) {
-        const mesh = createShipMesh(player.species, player.relation, player.name);
+        const mesh = createShipMesh(
+            player.species, player.relation, player.name, player.ship_name, displayOptions
+        );
         mesh.visible = false;
         scene.add(mesh);
         shipMeshes.set(player.ship_id, mesh);
     }
+
+    function applyDisplayOptions() {
+        for (const mesh of shipMeshes.values()) {
+            mesh.userData.setDisplayOptions(displayOptions);
+        }
+    }
+    labelBadgeToggle.checked = displayOptions.badge;
+    labelPlayerNameToggle.checked = displayOptions.playerName;
+    labelShipNameToggle.checked = displayOptions.shipName;
+    hpGaugeToggle.checked = displayOptions.hpGauge;
+    labelBadgeToggle.onchange = () => {
+        displayOptions.badge = labelBadgeToggle.checked;
+        applyDisplayOptions();
+    };
+    labelPlayerNameToggle.onchange = () => {
+        displayOptions.playerName = labelPlayerNameToggle.checked;
+        applyDisplayOptions();
+    };
+    labelShipNameToggle.onchange = () => {
+        displayOptions.shipName = labelShipNameToggle.checked;
+        applyDisplayOptions();
+    };
+    hpGaugeToggle.onchange = () => {
+        displayOptions.hpGauge = hpGaugeToggle.checked;
+        applyDisplayOptions();
+    };
 
     const effects = new EffectsManager(scene, relationById);
     const actionCamera = new ActionCameraController();
@@ -247,14 +281,12 @@ function initViewer(timeline, minimapImage) {
             mesh.visible = true;
             updateShipTransform(mesh, v.x, v.y, v.yaw);
             updateShipScale(mesh, camera);
-            mesh.userData.setHealth(v.hp / (maxHealthById.get(v.id) || 1));
-            // レーダー等で未発見の艦は半透明化する（艦体のみ。名前/HPバーは常に不透明のまま）
-            mesh.userData.hullGroup.traverse((child) => {
-                if (child.material) {
-                    child.material.opacity = v.visible ? 1 : 0.35;
-                    child.material.transparent = !v.visible;
-                }
-            });
+            const maxHealth = maxHealthById.get(v.id) || 1;
+            mesh.userData.setHealth(v.hp / maxHealth, (v.hp + v.healHp) / maxHealth);
+            // 生存中だが未検知の艦は、Timeline.sample()側で最終目撃位置に固定済み
+            // （v.x/v.y/v.yawが凍結された値になっている）。ここでは白いゴースト色に
+            // 塗り替えるだけでよい（艦体・帯マテリアルのみ。名前/HPバーは常に不透明のまま）
+            mesh.userData.setGhostMode(v.isGhost);
         }
 
         effects.update(timeline.activeEvents(time));

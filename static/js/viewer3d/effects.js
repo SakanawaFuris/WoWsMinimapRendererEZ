@@ -17,6 +17,7 @@ import {
     SMOKE_POOL_SIZE,
     SMOKE_COLOR,
     SMOKE_OPACITY,
+    SMOKE_DOME_HEIGHT,
     FRAG_POOL_SIZE,
     FRAG_DURATION_SECONDS,
     FRAG_MAX_RADIUS,
@@ -180,32 +181,38 @@ function updateTorpedoes(pool, torpedoes, relationById) {
 }
 
 // ---- 煙幕 ----
+// 2Dレンダラー(renderer/layers/smoke.py)はpoints配列の各点に同じ固定半径の円を1つずつ描く
+// （軌跡に沿って同サイズの円が並ぶ、細長い煙の帯）。3Dでは平面の円ではなく、半透明の
+// ドーム（球の上半分）で立体感を出す。プールは煙幕エンティティ単位ではなく点（ドーム）単位。
 
 function buildSmokeItem() {
-    const geometry = new THREE.CircleGeometry(1, 20);
-    geometry.rotateX(-Math.PI / 2);
-    const material = new THREE.MeshBasicMaterial({
+    // thetaを0〜PI/2に絞ることで球の上半分＝ドーム形状にする（底面はローカルY=0にある）
+    const geometry = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+    const material = new THREE.MeshStandardMaterial({
         color: SMOKE_COLOR,
         transparent: true,
         opacity: SMOKE_OPACITY,
         depthWrite: false,
-        side: THREE.DoubleSide,
+        roughness: 1,
+        metalness: 0,
     });
     return new THREE.Mesh(geometry, material);
 }
 
 function updateSmokes(pool, smokes) {
-    for (let i = 0; i < pool.length; i++) {
-        const item = pool[i];
-        const smoke = smokes[i];
-        if (!smoke || smoke.radius <= 0) {
-            item.visible = false;
-            continue;
+    let idx = 0;
+    for (const smoke of smokes) {
+        if (!smoke.points || smoke.radius <= 0) continue;
+        for (const p of smoke.points) {
+            if (idx >= pool.length) break;
+            const item = pool[idx++];
+            item.visible = true;
+            item.position.set(p[0], 1, -p[1]);
+            item.scale.set(smoke.radius, SMOKE_DOME_HEIGHT, smoke.radius);
         }
-        item.visible = true;
-        item.position.set(smoke.x, 4, -smoke.y);
-        // geometryはrotateX(-PI/2)で平面をXZ面に焼き込み済みのため、半径はX/Zに効かせる（Yは常に0）
-        item.scale.set(smoke.radius, 1, smoke.radius);
+    }
+    for (; idx < pool.length; idx++) {
+        pool[idx].visible = false;
     }
 }
 

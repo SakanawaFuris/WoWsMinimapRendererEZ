@@ -8,6 +8,8 @@ import {
     BAND_WIDTH_FACTOR,
     BAND_HEIGHT_FACTOR,
     BAND_LENGTH_RATIO,
+    GHOST_COLOR,
+    GHOST_OPACITY,
     SHIP_SCALE,
     SHIP_DYNAMIC_SCALE_ENABLED,
     SHIP_DYNAMIC_SCALE_REF_DISTANCE,
@@ -17,9 +19,8 @@ import {
     HPBAR_WIDTH,
     HPBAR_HEIGHT,
     HPBAR_Y_OFFSET,
+    HPBAR_BORDER_COLOR,
 } from './constants.js';
-
-const BAND_MATERIAL = new THREE.MeshStandardMaterial({ color: BAND_COLOR, roughness: 0.8, metalness: 0 });
 
 const DEFAULT_DIMS = SPECIES_DIMS.Cruiser;
 
@@ -73,14 +74,17 @@ function buildDestroyer(dims, material) {
 // 幅もBAND_WIDTH_FACTOR分だけごくわずかに広げるに留め、暗い色の別マテリアルで
 // 「塗装されている」ように見せる（船体色は引き続き陣営色のまま）。
 // bowBaseLocalZ/bodyLengthはローカルZ座標系（extrudeFlatShapeと同じ、艦首=-Z）で渡すこと。
-function addPaintBands(group, dims, hullThickness, bowBaseLocalZ, bodyLength, count) {
+// bandMaterialは呼び出し側で艦ごとに新規生成したものを渡すこと（以前は全艦で1つの
+// マテリアルを共有しており、ある艦の不透明度変更が他の全艦の帯にも反映される
+// バグがあった。ゴーストマーカー実装で艦ごとの色/不透明度制御が必要になり発覚・修正）。
+function addPaintBands(group, dims, hullThickness, bowBaseLocalZ, bodyLength, count, bandMaterial) {
     const bandWidth = dims.width * BAND_WIDTH_FACTOR;
     const bandThickness = hullThickness * BAND_HEIGHT_FACTOR;
     const bandLength = dims.length * BAND_LENGTH_RATIO;
     for (let i = 0; i < count; i++) {
         const t = (i + 1) / (count + 1);
         const z = bowBaseLocalZ + bodyLength * t;
-        group.add(box(bandWidth, bandThickness, bandLength, 0, bandThickness * 0.5, z, BAND_MATERIAL));
+        group.add(box(bandWidth, bandThickness, bandLength, 0, bandThickness * 0.5, z, bandMaterial));
     }
 }
 
@@ -109,7 +113,9 @@ function buildCruiser(dims, material) {
     group.add(box(dims.width, hullThickness, bodyLength,
         0, hullThickness * 0.5, bowBaseLocalZ + bodyLength * 0.5, material));
 
-    addPaintBands(group, dims, hullThickness, bowBaseLocalZ, bodyLength, 1);
+    const bandMaterial = new THREE.MeshStandardMaterial({ color: BAND_COLOR, roughness: 0.8, metalness: 0 });
+    addPaintBands(group, dims, hullThickness, bowBaseLocalZ, bodyLength, 1, bandMaterial);
+    group.userData.bandMaterial = bandMaterial;
     return group;
 }
 
@@ -134,7 +140,9 @@ function buildBattleship(dims, material) {
     group.add(box(dims.width, hullThickness, bodyLength,
         0, hullThickness * 0.5, bowBaseLocalZ + bodyLength * 0.5, material));
 
-    addPaintBands(group, dims, hullThickness, bowBaseLocalZ, bodyLength, 2);
+    const bandMaterial = new THREE.MeshStandardMaterial({ color: BAND_COLOR, roughness: 0.8, metalness: 0 });
+    addPaintBands(group, dims, hullThickness, bowBaseLocalZ, bodyLength, 2, bandMaterial);
+    group.userData.bandMaterial = bandMaterial;
     return group;
 }
 
@@ -201,57 +209,112 @@ const SPECIES_BUILDERS = {
     Submarine: buildSubmarine,
 };
 
-/**
- * 艦種略称の色付きバッジ＋艦名を1枚のSpriteにまとめたラベルを作る。
- * SHIP_SCALE=1（実寸相当）では艦体の形状だけで艦種を見分けるのが難しいため、
- * 距離・スケールに依存しないビルボードラベル側で艦種を判別できるようにする。
- */
-function makeLabelSprite(species, name) {
+export const DEFAULT_DISPLAY_OPTIONS = { badge: true, playerName: true, shipName: true, hpGauge: true };
+
+// 艦種バッジ／プレイヤー名／艦名を、visibilityで有効な項目だけ横に並べて1枚のcanvasに描く。
+// 非表示の項目は幅ごと詰めるので空白ができない。
+function drawLabelCanvas(species, playerName, shipName, visibility) {
     const abbr = SPECIES_ABBR[species] || '??';
     const badgeColor = SPECIES_BADGE_COLOR[species] || '#9e9e9e';
-    const text = name || species;
     const fontSpec = '26px sans-serif';
     const boldFontSpec = 'bold 26px sans-serif';
 
-    const canvas = document.createElement('canvas');
-    let ctx = canvas.getContext('2d');
-    ctx.font = boldFontSpec;
-    const abbrWidth = Math.ceil(ctx.measureText(abbr).width) + 14;
-    ctx.font = fontSpec;
-    const nameWidth = Math.ceil(ctx.measureText(text).width) + 12;
+    const measure = document.createElement('canvas').getContext('2d');
+    const segments = [];
+    if (visibility.badge) {
+        measure.font = boldFontSpec;
+        segments.push({
+            type: 'badge',
+            text: abbr,
+            width: Math.ceil(measure.measureText(abbr).width) + 14,
+            color: badgeColor,
+        });
+    }
+    if (visibility.playerName && playerName) {
+        measure.font = fontSpec;
+        segments.push({
+            type: 'text',
+            text: playerName,
+            width: Math.ceil(measure.measureText(playerName).width) + 12,
+        });
+    }
+    if (visibility.shipName && shipName) {
+        measure.font = fontSpec;
+        segments.push({
+            type: 'text',
+            text: shipName,
+            width: Math.ceil(measure.measureText(shipName).width) + 12,
+        });
+    }
 
-    canvas.width = abbrWidth + nameWidth;
+    const canvas = document.createElement('canvas');
+    if (segments.length === 0) {
+        canvas.width = 1;
+        canvas.height = 1;
+        return canvas;
+    }
+
+    canvas.width = segments.reduce((sum, s) => sum + s.width, 0);
     canvas.height = 36;
-    ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d');
     ctx.textBaseline = 'middle';
 
-    ctx.fillStyle = badgeColor;
-    ctx.fillRect(0, 0, abbrWidth, canvas.height);
-    ctx.fillStyle = '#0a0a0a';
-    ctx.font = boldFontSpec;
-    ctx.textAlign = 'center';
-    ctx.fillText(abbr, abbrWidth / 2, canvas.height / 2 + 1);
+    let x = 0;
+    for (const seg of segments) {
+        if (seg.type === 'badge') {
+            ctx.fillStyle = seg.color;
+            ctx.fillRect(x, 0, seg.width, canvas.height);
+            ctx.fillStyle = '#0a0a0a';
+            ctx.font = boldFontSpec;
+            ctx.textAlign = 'center';
+            ctx.fillText(seg.text, x + seg.width / 2, canvas.height / 2 + 1);
+        } else {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+            ctx.fillRect(x, 0, seg.width, canvas.height);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = fontSpec;
+            ctx.textAlign = 'left';
+            ctx.fillText(seg.text, x + 6, canvas.height / 2 + 1);
+        }
+        x += seg.width;
+    }
+    return canvas;
+}
 
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
-    ctx.fillRect(abbrWidth, 0, nameWidth, canvas.height);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = fontSpec;
-    ctx.textAlign = 'left';
-    ctx.fillText(text, abbrWidth + 6, canvas.height / 2 + 1);
-
+/**
+ * 艦種略称の色付きバッジ／プレイヤー名／艦名を、それぞれ個別に表示・非表示にできる
+ * ラベルSpriteを作る。SHIP_SCALE=1（実寸相当）では艦体の形状だけで艦種を見分けるのが
+ * 難しいため、距離・スケールに依存しないビルボードラベル側で艦種を判別できるようにする。
+ * 戻り値のsetContent(visibility)で表示項目を切り替えられる（毎フレームではなく、
+ * ユーザーがチェックボックスを操作した時だけ呼ぶ想定）。
+ */
+function makeLabelSprite(species, playerName, shipName, visibility) {
+    const canvas = drawLabelCanvas(species, playerName, shipName, visibility);
     const texture = new THREE.CanvasTexture(canvas);
     const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false });
     const sprite = new THREE.Sprite(material);
     const aspect = canvas.width / canvas.height;
     sprite.scale.set(LABEL_SCALE * aspect, LABEL_SCALE, 1);
     sprite.renderOrder = 998;
-    return sprite;
+    sprite.visible = canvas.width > 1;
+
+    function setContent(newVisibility) {
+        const newCanvas = drawLabelCanvas(species, playerName, shipName, newVisibility);
+        sprite.material.map.dispose();
+        sprite.material.map = new THREE.CanvasTexture(newCanvas);
+        sprite.material.needsUpdate = true;
+        const newAspect = newCanvas.width / newCanvas.height;
+        sprite.scale.set(LABEL_SCALE * newAspect, LABEL_SCALE, 1);
+        sprite.visible = newCanvas.width > 1;
+    }
+
+    return { sprite, setContent };
 }
 
 function makeHpBarSprite() {
     const canvas = document.createElement('canvas');
-    canvas.width = 64;
-    canvas.height = 8;
+    canvas.width = 96;
+    canvas.height = 14;
     const ctx = canvas.getContext('2d');
     const texture = new THREE.CanvasTexture(canvas);
     const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false });
@@ -259,29 +322,46 @@ function makeHpBarSprite() {
     sprite.scale.set(HPBAR_WIDTH, HPBAR_HEIGHT, 1);
     sprite.renderOrder = 999;
 
-    let lastStep = null;
-    function setHealth(fraction) {
+    let lastKey = null;
+    // fraction: 現在HPの割合(0〜1)。healableFraction: 応急修理班を使った場合に
+    // 回復できる分まで含めた割合(0〜1、fraction以上)。省略時はfractionと同じ
+    // （回復可能量なし）として扱う。
+    function setHealth(fraction, healableFraction) {
         const f = Math.max(0, Math.min(1, fraction));
+        const hf = Math.max(f, Math.min(1, healableFraction ?? f));
         const step = Math.round(f * 20);
-        if (step === lastStep) return;
-        lastStep = step;
+        const healStep = Math.round(hf * 20);
+        const key = step * 100 + healStep;
+        if (key === lastKey) return;
+        lastKey = key;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = 'rgba(20, 20, 20, 0.85)';
+        ctx.fillStyle = 'rgba(20, 20, 20, 0.9)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // 応急修理班で回復可能な範囲をグレーで示す（2Dレンダラーのregenバーと同じ考え方）
+        if (hf > f) {
+            ctx.fillStyle = 'rgba(200, 200, 200, 0.85)';
+            ctx.fillRect(2, 2, Math.max(0, (canvas.width - 4) * hf), canvas.height - 4);
+        }
         const color = f > 0.5 ? '#5cd65c' : f > 0.2 ? '#e8c94c' : '#e85c4c';
         ctx.fillStyle = color;
-        ctx.fillRect(1, 1, Math.max(0, (canvas.width - 2) * f), canvas.height - 2);
+        ctx.fillRect(2, 2, Math.max(0, (canvas.width - 4) * f), canvas.height - 4);
+        // 視認性向上のため縁取りを追加（背景が海/地形と近い色でも境界が分かるように）
+        ctx.strokeStyle = HPBAR_BORDER_COLOR;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
         texture.needsUpdate = true;
     }
-    setHealth(1);
+    setHealth(1, 1);
     return { sprite, setHealth };
 }
 
 /**
  * 艦種別の識別可能な3Dオブジェクト＋艦名ラベル＋HPバーを持つ艦を作る。
- * 戻り値のgroup.userDataにsetHealth(fraction)とhullGroup（動的スケール対象）を格納する。
+ * displayOptionsは{badge, playerName, shipName, hpGauge}のbool（省略時は全表示）。
+ * 戻り値のgroup.userDataにsetHealth(fraction)・setDisplayOptions(options)・
+ * hullGroup（動的スケール対象）を格納する。
  */
-export function createShipMesh(species, relation, name) {
+export function createShipMesh(species, relation, playerName, shipName, displayOptions) {
     const dims = SPECIES_DIMS[species] || DEFAULT_DIMS;
     const color = RELATION_COLORS[String(relation)] ?? 0xffffff;
     const material = new THREE.MeshStandardMaterial({ color, roughness: 0.65, metalness: 0.1 });
@@ -293,16 +373,43 @@ export function createShipMesh(species, relation, name) {
     const group = new THREE.Group();
     group.add(hullGroup);
 
-    const label = makeLabelSprite(species, name);
+    const options = displayOptions || DEFAULT_DISPLAY_OPTIONS;
+
+    const { sprite: label, setContent: setLabelVisibility } = makeLabelSprite(
+        species, playerName, shipName, options
+    );
     label.position.set(0, LABEL_Y_OFFSET, 0);
     group.add(label);
 
     const { sprite: hpSprite, setHealth } = makeHpBarSprite();
     hpSprite.position.set(0, HPBAR_Y_OFFSET, 0);
+    hpSprite.visible = options.hpGauge;
     group.add(hpSprite);
+
+    function setDisplayOptions(newOptions) {
+        setLabelVisibility(newOptions);
+        hpSprite.visible = newOptions.hpGauge;
+    }
+
+    // 生存中だが未検知（＝最終目撃位置に固定表示中）の艦は、白っぽい「ゴースト」色に
+    // 塗り替えて分かりやすくする。船体本体のmaterialに加え、巡洋艦/戦艦の帯マテリアル
+    // （艦ごとに個別生成したもの、他艦とは共有していない）も同じ扱いにする。
+    function setGhostMode(isGhost) {
+        material.color.setHex(isGhost ? GHOST_COLOR : color);
+        material.opacity = isGhost ? GHOST_OPACITY : 1;
+        material.transparent = isGhost;
+        const bandMaterial = hullGroup.userData.bandMaterial;
+        if (bandMaterial) {
+            bandMaterial.color.setHex(isGhost ? GHOST_COLOR : BAND_COLOR);
+            bandMaterial.opacity = isGhost ? GHOST_OPACITY : 1;
+            bandMaterial.transparent = isGhost;
+        }
+    }
 
     group.userData.hullGroup = hullGroup;
     group.userData.setHealth = setHealth;
+    group.userData.setDisplayOptions = setDisplayOptions;
+    group.userData.setGhostMode = setGhostMode;
     return group;
 }
 

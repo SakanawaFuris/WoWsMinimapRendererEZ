@@ -17,6 +17,7 @@ Coordinate system notes (verified against renderer.render.RendererBase):
 """
 
 import json
+import math
 from pathlib import Path
 from typing import Optional
 
@@ -51,6 +52,13 @@ def _resolve_species(ships: dict, ship_params_id: int) -> str:
     return ship.get("species", "Cruiser")
 
 
+def _resolve_ship_name(ships: dict, ship_params_id: int) -> str:
+    ship = ships.get(ship_params_id)
+    if ship is None:
+        return ""
+    return ship.get("name", "")
+
+
 def _resolve_shell_type(projectiles: dict, params_id: int) -> str:
     """Resolves a shot's params_id to a shell type string (HE/AP/CS).
 
@@ -67,11 +75,72 @@ def _resolve_shell_type(projectiles: dict, params_id: int) -> str:
     return shell_type
 
 
+def _resolve_healable_hp(v, abilities: dict, player_info: dict) -> float:
+    """How much HP could be restored right now via Repair Party (the
+    "RegenCrew" consumable family), if the ship has one available and ready.
+
+    renderer/layers/health.py (the 2D HUD health bar, drawn only for the
+    replay owner's own ship) hardcodes consumable slot id 9 for this. That
+    turned out to be wrong: verified against a real replay (German
+    battleship owner, 18-player roster) that RegenCrew consistently sits at
+    slot 8 for every ship that has it, while slot 9 is a different
+    consumable (e.g. Fighter). This is a bug in health.py itself, not just
+    a mirroring mistake here - the same replay's 2D video also fails to
+    show the regen band. We avoid it by locating the slot by matching the
+    ability's index name instead of assuming a fixed id.
+    """
+    player = player_info.get(v.player_id)
+    if player is None:
+        return 0.0
+    ability = abilities.get(player.ship_params_id)
+    if ability is None:
+        return 0.0
+
+    id_to_index = ability.get("id_to_index", {})
+    regen_slot = next(
+        (slot for slot, name in id_to_index.items() if "RegenCrew" in name),
+        None,
+    )
+    if regen_slot is None:
+        return 0.0
+
+    regen = v.consumables_state.get(regen_slot)
+    if not regen:
+        return 0.0
+    if isinstance(regen, dict):
+        count = (
+            regen.get("lifecycleDump", {})
+            .get("contextDump", {})
+            .get("numConsumables", 0)
+        )
+    else:
+        _, count, _, _ = regen
+    if not count:
+        return 0.0
+
+    id_to_subtype = ability.get("id_to_subtype", {})
+    subtype = id_to_subtype.get(regen_slot)
+    if subtype is None:
+        return 0.0
+
+    entry = ability.get(f"{id_to_index[regen_slot]}.{subtype}")
+    if entry is None:
+        return 0.0
+    work_time = entry.get("workTime")
+    regen_speed = entry.get("regenerationHPSpeed")
+    if work_time is None or regen_speed is None:
+        return 0.0
+
+    max_heal = math.floor(work_time) * regen_speed * player.max_health
+    return min(v.regeneration_health, max_heal)
+
+
 def build_timeline(replay_data: ReplayData) -> dict:
     """Converts ReplayData into a JSON-serializable timeline dict."""
     resman = ResourceManager(replay_data.game_version)
     ships = resman.load_json("ships.json")
     projectiles = resman.load_json("projectiles.json")
+    abilities = resman.load_json("abilities.json")
     minimap_size, minimap_space_size, minimap_scaling = _load_manifest_scaling(
         resman, replay_data.game_map
     )
@@ -85,6 +154,7 @@ def build_timeline(replay_data: ReplayData) -> dict:
                 "ship_id": p.ship_id,
                 "ship_params_id": p.ship_params_id,
                 "species": _resolve_species(ships, p.ship_params_id),
+                "ship_name": _resolve_ship_name(ships, p.ship_params_id),
                 "team_id": p.team_id,
                 "relation": p.relation,
                 "max_health": p.max_health,
@@ -103,6 +173,7 @@ def build_timeline(replay_data: ReplayData) -> dict:
                 "y": v.y,
                 "yaw": v.yaw,
                 "hp": v.health,
+                "heal_hp": _resolve_healable_hp(v, abilities, replay_data.player_info),
                 "alive": v.is_alive,
                 "visible": v.is_visible,
                 "relation": v.relation,

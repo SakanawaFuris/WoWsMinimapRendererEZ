@@ -28,25 +28,6 @@ export function lowerBoundIndex(ticks, targetT) {
     return lo;
 }
 
-function smokeExtent(smoke) {
-    const pts = smoke.points;
-    if (!pts || pts.length === 0) return null;
-    let sx = 0;
-    let sy = 0;
-    for (const p of pts) {
-        sx += p[0];
-        sy += p[1];
-    }
-    const cx = sx / pts.length;
-    const cy = sy / pts.length;
-    let maxDist = 0;
-    for (const p of pts) {
-        const d = Math.hypot(p[0] - cx, p[1] - cy);
-        if (d > maxDist) maxDist = d;
-    }
-    return { x: cx, y: cy, radius: smoke.radius + maxDist };
-}
-
 export class Timeline {
     constructor(data) {
         this.meta = data.meta;
@@ -58,6 +39,25 @@ export class Timeline {
 
     get duration() {
         return Math.max(0, this.maxT - this.minT);
+    }
+
+    /**
+     * vehicleIdについて、tick index <= fromIndexの範囲で直近にvisible=trueだった
+     * tickでの位置(x,y,yaw)を探す（未検知中は最終目撃位置に艦を固定表示するため）。
+     * 見つからなければnull（一度も検知されていない、など）。
+     * シーク（時間を巻き戻す操作）でも正しく動くよう、キャッシュせず毎回ticks配列を
+     * 遡ってスキャンする（実測では直近数tick以内に見つかることがほとんどで、
+     * 60fpsループでも問題にならない）。
+     */
+    _findLastVisiblePosition(vehicleId, fromIndex) {
+        const ticks = this.ticks;
+        for (let i = Math.min(fromIndex, ticks.length - 1); i >= 0; i--) {
+            const v = ticks[i].vehicles.find((veh) => veh.id === vehicleId);
+            if (v && v.visible) {
+                return { x: v.x, y: v.y, yaw: v.yaw };
+            }
+        }
+        return null;
     }
 
     /**
@@ -91,16 +91,39 @@ export class Timeline {
         const bById = new Map(b.vehicles.map((v) => [v.id, v]));
         const vehicles = a.vehicles.map((va) => {
             const vb = bById.get(va.id) || va;
+            const alive = t < 0.5 ? va.alive : vb.alive;
+            const visible = t < 0.5 ? va.visible : vb.visible;
+
+            // 生存中だが未検知の艦は、現在の実座標を追い続けず最終目撃位置に固定する
+            // （未検知中でもリプレイデータには実座標が残っているが、それをそのまま
+            // 表示すると本来見えないはずの位置が分かってしまう。実データで
+            // 「生存・未検知・実座標あり」のケースを確認済み）。
+            let x = lerp(va.x, vb.x, t);
+            let y = lerp(va.y, vb.y, t);
+            let yaw = lerpAngleDeg(va.yaw, vb.yaw, t);
+            let isGhost = false;
+            if (alive && !visible) {
+                const known = this._findLastVisiblePosition(va.id, this._cursor);
+                if (known) {
+                    x = known.x;
+                    y = known.y;
+                    yaw = known.yaw;
+                    isGhost = true;
+                }
+            }
+
             return {
                 id: va.id,
                 player_id: va.player_id,
                 relation: va.relation,
-                alive: t < 0.5 ? va.alive : vb.alive,
-                visible: t < 0.5 ? va.visible : vb.visible,
-                x: lerp(va.x, vb.x, t),
-                y: lerp(va.y, vb.y, t),
-                yaw: lerpAngleDeg(va.yaw, vb.yaw, t),
+                alive,
+                visible,
+                isGhost,
+                x,
+                y,
+                yaw,
                 hp: lerp(va.hp, vb.hp, t),
+                healHp: lerp(va.heal_hp || 0, vb.heal_hp || 0, t),
             };
         });
 
@@ -168,40 +191,29 @@ export class Timeline {
             }
         }
 
-        // 煙幕はtick間で同一entity_idの位置を線形補間する（艦と同じ手法。実データで
-        // 同一entity_idが数十〜100tick超にわたり継続することを確認済み）。
+        // 煙幕: 2Dレンダラー(renderer/layers/smoke.py)はpoints配列の各点に同じ固定半径の円を
+        // 1つずつ描く（軌跡に沿って同サイズの円が並ぶ、細長い煙の帯）。以前の3D実装はpointsを
+        // 重心1点に圧縮し「重心から最遠点までの距離」を半径にしていたため、展開が進むほど
+        // 発生地点から円が広がっていくように見える不具合があった。実データではpointsは
+        // 追加専用（tick間でジッターせず、展開終了後は不変）なので、tick間補間はせず
+        // 直近tickのpoints/radiusをそのまま使えばよい。
         const idxB = Math.min(lowerBoundIndex(ticks, targetT), ticks.length - 1);
         const idxA = ticks[idxB] && ticks[idxB].t === targetT ? idxB : Math.max(0, idxB - 1);
         const a = ticks[idxA];
         const b = ticks[Math.min(idxA + 1, ticks.length - 1)];
         const span = b.t - a.t;
-        const t = span > 0 ? Math.min(1, Math.max(0, (targetT - a.t) / span)) : 0;
 
         const smokes = [];
         if (targetT - a.t <= SMOKE_LOOKBACK_SECONDS + span) {
-            const bSmokeById = new Map(b.smokes.map((sm) => [sm.entity_id, sm]));
             const seen = new Set();
             for (const sa of a.smokes) {
                 seen.add(sa.entity_id);
-                const extA = smokeExtent(sa);
-                if (!extA) continue;
-                const sb = bSmokeById.get(sa.entity_id);
-                if (sb) {
-                    const extB = smokeExtent(sb);
-                    smokes.push({
-                        entity_id: sa.entity_id,
-                        x: lerp(extA.x, extB.x, t),
-                        y: lerp(extA.y, extB.y, t),
-                        radius: lerp(extA.radius, extB.radius, t),
-                    });
-                } else {
-                    smokes.push({ entity_id: sa.entity_id, ...extA });
-                }
+                if (!sa.points || sa.points.length === 0) continue;
+                smokes.push({ entity_id: sa.entity_id, points: sa.points, radius: sa.radius });
             }
             for (const sb of b.smokes) {
-                if (!seen.has(sb.entity_id)) {
-                    const extB = smokeExtent(sb);
-                    if (extB) smokes.push({ entity_id: sb.entity_id, ...extB });
+                if (!seen.has(sb.entity_id) && sb.points && sb.points.length > 0) {
+                    smokes.push({ entity_id: sb.entity_id, points: sb.points, radius: sb.radius });
                 }
             }
         }
