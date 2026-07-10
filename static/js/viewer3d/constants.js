@@ -44,7 +44,11 @@ export const SEA_GRID_CELL_METERS = 100; // グリッド線の間隔（m）
 
 // 島の視認性: 艦を実寸ベース(SHIP_SCALE=1)に縮小したのに合わせて、
 // 相対的に大きく見えすぎないよう高さの誇張も控えめにした
-export const LAND_HEIGHT = 60;
+// シネマティックカメラ導入後、島が艦艇/砲弾とカメラの間に入ると完全に遮蔽されて
+// 見えなくなる問題が実機で発覚した。60→30(俯角調整のみ)の第1弾では不十分だったため、
+// 60→20(1/3)に再調整した上で、視線判定による遮蔽回避(下記CINEMATIC_OCCLUSION_*)を
+// 併用する第2弾の対策とした
+export const LAND_HEIGHT = 20;
 export const LAND_COLOR_LOW = 0x4a5a34;  // 海際
 export const LAND_COLOR_HIGH = 0x8a7a55; // 頂上（見た目のメリハリ用）
 // 地形メッシュは陸地マスクの陸地率(0=純水域〜1=完全な陸地)を頂点色に反映しているが、
@@ -162,10 +166,83 @@ export const FRAG_DURATION_SECONDS = 2.5;
 export const FRAG_MAX_RADIUS = 60;
 export const FRAG_COLOR = 0xff5522;
 
-// アクションカメラ
-export const ACTION_CAM_SHOT_WEIGHT = 1;
-export const ACTION_CAM_TORPEDO_WEIGHT = 1.5;
-export const ACTION_CAM_FRAG_WEIGHT = 6;
-export const ACTION_CAM_WINDOW_SECONDS = 6;
-export const ACTION_CAM_SMOOTHING_TAU = 1.4; // 秒。大きいほど滑らかだが追従が遅い
-export const ACTION_CAM_IDLE_TARGET = { x: 0, y: 0 }; // ホットスポットが無い時の追従先（マップ中心）
+// 固定俯瞰カメラのFOV（main.jsのPerspectiveCamera生成と同じ値。シネマティックカメラの
+// 「両被写体がFOV×0.8以内」判定にも同じ値を使うため、ここに定数化して単一の情報源にする）
+export const CAMERA_FOV_DEG = 50;
+
+// ---- シネマティックカメラ（アクションカメラの高度化、2026-07-10仕様） ----
+// 3D_VIEWER_PLAN.md「シネマティックカメラ実装仕様」の一覧表と同じ定数名・初期値。
+// 実機調整はまずここの値を変更すればよい。
+
+export const CINEMATIC_ACTION_SHOT_MIN_SECONDS = 4;
+export const CINEMATIC_ACTION_SHOT_MAX_SECONDS = 15;
+export const CINEMATIC_ESTABLISHING_MIN_SECONDS = 5;
+export const CINEMATIC_ESTABLISHING_MAX_SECONDS = 12;
+export const CINEMATIC_KILL_LEAD_SECONDS = 5;
+export const CINEMATIC_KILL_LEAD_MAX_SECONDS = 14;
+export const CINEMATIC_IMPACT_GRACE_SECONDS = 4;
+export const CINEMATIC_ACTION_SHOT_HARD_MAX_SECONDS = 25;
+export const CINEMATIC_KILL_LINGER_SECONDS = 3;
+export const CINEMATIC_STALE_SECONDS = 5;
+export const CINEMATIC_DIRECT_CUT_MIN_SCORE = 60;
+export const CINEMATIC_ENGAGE_WINDOW_SECONDS = 10;
+export const CINEMATIC_TORPEDO_LOOKAHEAD_SECONDS = 20;
+export const CINEMATIC_TORPEDO_THREAT_RADIUS = 800;
+export const CINEMATIC_SCORE_PER_SHELL = 2;
+export const CINEMATIC_SCORE_PER_SHELL_CAP = 20;
+export const CINEMATIC_SCORE_TORPEDO_THREAT = 30;
+export const CINEMATIC_SCORE_LOW_HP_MAX = 15;
+export const CINEMATIC_SCORE_REPEAT_PENALTY = 10;
+// 島がカメラ→被写体間に入って完全に遮蔽される問題への第1弾対策として、当初の25°から
+// 急な角度に引き上げた（値が大きいほど見下ろす角度が急になり、島の陰に隠れにくくなる）。
+// この定数は単独被写体framing(FIRE/IMPACT/ENGAGEMENTの片側無効フォールバック)の俯角にも
+// 流用されている（cinematicCamera.jsのSINGLE_OPTS参照）
+export const CINEMATIC_ENGAGE_PITCH_DEG = 40;
+export const CINEMATIC_ENGAGE_AXIS_OFFSET_DEG = 20;
+export const CINEMATIC_ENGAGE_DISTANCE_FACTOR = 1.35;
+export const CINEMATIC_ENGAGE_MIN_DISTANCE = 400;
+export const CINEMATIC_ENGAGE_MAX_DISTANCE = 2500;
+export const CINEMATIC_KILL_SPLIT_DISTANCE = 6000;
+export const CINEMATIC_FIRE_SHOT_SECONDS = 3;
+export const CINEMATIC_SINGLE_SUBJECT_DISTANCE = 600;
+export const CINEMATIC_LOOKAT_TARGET_BIAS = 0.5;
+export const CINEMATIC_TORPEDO_SIDE_ANGLE_DEG = 70;
+// 同上の理由(島遮蔽対策)で20°から引き上げた
+export const CINEMATIC_TORPEDO_PITCH_DEG = 35;
+export const CINEMATIC_TORPEDO_DISTANCE_FACTOR = 1.5;
+export const CINEMATIC_ESTABLISHING_PITCH_DEG = 60;
+export const CINEMATIC_ESTABLISHING_MARGIN = 1.15;
+export const CINEMATIC_ESTABLISHING_ZOOM_SECONDS = 2;
+export const CINEMATIC_CAMERA_SMOOTHING = 0.35;
+
+// ---- 実装上必要な追加定数（仕様表には無いが実装のために新設） ----
+
+// 砲弾のdestinationは着弾座標のみでtarget艦のIDを持たないため、着弾座標に最も近い艦を
+// 「被害艦」として解決する。この半径(m)を超えて艦が見つからない場合は的（無人の海面や
+// 地形）への着弾とみなしtargetなし扱いにする（＝スコアリング対象外）
+export const CINEMATIC_SHOT_TARGET_MATCH_RADIUS = 250;
+
+// 「両被写体がFOV×0.8以内」の0.8と、収まるまで距離を広げる際の倍率(1.2倍)を
+// 仕様書の記述どおりパラメータ化した
+export const CINEMATIC_FOV_FIT_FACTOR = 0.8;
+export const CINEMATIC_FOV_FIT_GROWTH = 1.2;
+
+// 魚雷の最接近時刻(tCA)を求めるサンプリング刻み(秒)。粗いほど高速だが精度が落ちる。
+// 魚雷速度・脅威半径(800m)に対して1秒刻みなら誤差は数十m程度で許容範囲
+export const CINEMATIC_TORPEDO_CA_SAMPLE_SECONDS = 1.0;
+
+// 島がカメラ→被写体間に入って完全に遮蔽される問題への根本対策(2026-07-10、実機フィードバック
+// 対応)。当初の仕様（俯角20°超・km単位の距離では稀）という見積もりが実機で外れたため追加した。
+// カメラ→被写体の直線を地形の高さと比較し、遮られていればカメラの高さだけを段階的に
+// 引き上げて視線を確保する（水平位置は変えない＝FOVフィットの結果と干渉しない）。
+// ESTABLISHING（俯角60°の広い引き画）は元々遮蔽が起きにくいため対象外、ENGAGEMENT/KILL/
+// TORPEDO/単独framingにのみ適用する
+export const CINEMATIC_OCCLUSION_CLEARANCE_METERS = 15; // 地形表面からの安全マージン(m)
+export const CINEMATIC_OCCLUSION_SAMPLE_COUNT = 10; // カメラ→被写体間を何点サンプリングするか
+export const CINEMATIC_OCCLUSION_HEIGHT_GROWTH = 1.3; // 遮蔽時に高さへ掛ける倍率
+export const CINEMATIC_OCCLUSION_MAX_ITERATIONS = 6; // 高さ引き上げの最大反復回数
+export const CINEMATIC_OCCLUSION_MAX_HEIGHT_MULT = 4; // 基準高さに対する引き上げ上限倍率
+
+// ---- アクションカメラ（旧実装、2026-07-10にシネマティックカメラへ置き換え） ----
+// カメラモードは「固定俯瞰／シネマティック」の2本立てに整理されたため、
+// 重心追従のみを行う旧ACTION_CAM_*パラメータとactionCamera.jsは削除した。

@@ -1,6 +1,5 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import {
-    LAND_HEIGHT,
     LAND_COLOR_LOW,
     LAND_COLOR_HIGH,
     LAND_COLOR_WATER_BLEND_RATIO,
@@ -9,9 +8,12 @@ import {
     SEA_GRID_LINE_COLOR,
     SEA_GRID_CELL_METERS,
 } from './constants.js';
+import { TerrainHeightField } from './terrainHeightField.js';
 
 // minimap.png はアルファ0=海、255=島（timeline_export.pyのメタで確認済みの
-// px = round(x * scaling + size/2), py = round(-y * scaling + size/2) 変換を使う）
+// px = round(x * scaling + size/2), py = round(-y * scaling + size/2) 変換を使う）。
+// 実際のアルファ抽出・高さ計算はterrainHeightField.jsに集約した
+// （cinematicCamera.jsの島遮蔽回避判定と同じ高さ計算を使い、見た目とズレないようにするため）。
 const LAND_COLOR_LOW_C = new THREE.Color(LAND_COLOR_LOW);
 const LAND_COLOR_HIGH_C = new THREE.Color(LAND_COLOR_HIGH);
 const SEA_COLOR_C = new THREE.Color(SEA_COLOR);
@@ -25,34 +27,6 @@ function landVertexColor(ratio) {
     }
     const t = (ratio - LAND_COLOR_WATER_BLEND_RATIO) / (1 - LAND_COLOR_WATER_BLEND_RATIO);
     return LAND_COLOR_LOW_C.clone().lerp(LAND_COLOR_HIGH_C, t);
-}
-
-function extractAlpha(image, size) {
-    const canvas = document.createElement('canvas');
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(image, 0, 0, size, size);
-    return ctx.getImageData(0, 0, size, size).data;
-}
-
-function sampleAlpha(alphaData, size, px, py) {
-    const x = Math.min(size - 1, Math.max(0, px));
-    const y = Math.min(size - 1, Math.max(0, py));
-    return alphaData[(y * size + x) * 4 + 3];
-}
-
-// 島の輪郭付近をなだらかにする簡易ぼかし（隣接サンプルの陸地率で高さを重み付け）
-function landRatioAround(alphaData, size, px, py, radius) {
-    let hits = 0;
-    let total = 0;
-    for (let dy = -radius; dy <= radius; dy += radius) {
-        for (let dx = -radius; dx <= radius; dx += radius) {
-            total++;
-            if (sampleAlpha(alphaData, size, px + dx, py + dy) > 10) hits++;
-        }
-    }
-    return hits / total;
 }
 
 function buildSeaGridTexture() {
@@ -93,11 +67,10 @@ function buildSeaGridTexture() {
  * ワールド座標(x, y)はシーン座標(x, -y)に対応させる（terrain/ships/cameraで共通の規約）。
  */
 export function buildTerrain(image, meta) {
-    const { minimap_size, minimap_space_size, minimap_scaling } = meta;
-    const alphaData = extractAlpha(image, minimap_size);
+    const { minimap_space_size } = meta;
     const segments = 160;
     const half = minimap_space_size / 2;
-    const pxRadius = Math.max(1, Math.round(minimap_scaling * (minimap_space_size / segments) * 0.5));
+    const heightField = new TerrainHeightField(image, meta, segments);
 
     const positions = [];
     const colors = [];
@@ -107,10 +80,8 @@ export function buildTerrain(image, meta) {
         const worldY = -half + (j / segments) * minimap_space_size;
         for (let i = 0; i <= segments; i++) {
             const worldX = -half + (i / segments) * minimap_space_size;
-            const px = Math.round(worldX * minimap_scaling + minimap_size / 2);
-            const py = Math.round(-worldY * minimap_scaling + minimap_size / 2);
-            const ratio = landRatioAround(alphaData, minimap_size, px, py, pxRadius);
-            const height = ratio * LAND_HEIGHT;
+            const ratio = heightField.ratioAt(worldX, worldY);
+            const height = heightField.heightAt(worldX, worldY);
 
             positions.push(worldX, height, -worldY);
             const color = landVertexColor(ratio);

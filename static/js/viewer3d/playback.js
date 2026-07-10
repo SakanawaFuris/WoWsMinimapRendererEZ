@@ -5,6 +5,8 @@ import {
     TORPEDO_MAX_LIFETIME_SECONDS,
     SMOKE_LOOKBACK_SECONDS,
     FRAG_DURATION_SECONDS,
+    OFFMAP_SENTINEL_X,
+    OFFMAP_SENTINEL_Y,
 } from './constants.js';
 
 function lerp(a, b, t) {
@@ -14,6 +16,10 @@ function lerp(a, b, t) {
 function lerpAngleDeg(a, b, t) {
     let diff = ((b - a + 540) % 360) - 180;
     return a + diff * t;
+}
+
+function isSentinelVehicle(v) {
+    return v.x === OFFMAP_SENTINEL_X && v.y === OFFMAP_SENTINEL_Y;
 }
 
 // tick配列（tでソート済み）からt <= targetTの最後のindexを二分探索で求める。
@@ -98,9 +104,25 @@ export class Timeline {
             // （未検知中でもリプレイデータには実座標が残っているが、それをそのまま
             // 表示すると本来見えないはずの位置が分かってしまう。実データで
             // 「生存・未検知・実座標あり」のケースを確認済み）。
-            let x = lerp(va.x, vb.x, t);
-            let y = lerp(va.y, vb.y, t);
-            let yaw = lerpAngleDeg(va.yaw, vb.yaw, t);
+            //
+            // 番兵座標(-2500,-2500)は「未検知」を表すダミー値であって実際の移動経路ではない。
+            // 片方だけが番兵のtick間でそのまま線形補間すると、初検知/見失いの瞬間に
+            // 艦が番兵座標(盤面の隅)から実座標へ一直線に「飛んでくる/飛び去る」ような
+            // 見た目になってしまう（実機で発覚。カメラの俯瞰framingがこの一瞬だけの
+            // 番兵寄りの座標を拾ってしまい、画角が不自然に広がる副作用もあった）。
+            // 番兵⇔実座標の遷移では補間せず、意味のある側の座標へ直接スナップする。
+            const vaSentinel = isSentinelVehicle(va);
+            const vbSentinel = isSentinelVehicle(vb);
+            let x, y, yaw;
+            if (vaSentinel && !vbSentinel) {
+                x = vb.x; y = vb.y; yaw = vb.yaw; // 出現の瞬間: 実座標へ直接スナップ
+            } else if (!vaSentinel && vbSentinel) {
+                x = va.x; y = va.y; yaw = va.yaw; // 見失う瞬間: 直前の実座標を保持
+            } else {
+                x = lerp(va.x, vb.x, t);
+                y = lerp(va.y, vb.y, t);
+                yaw = lerpAngleDeg(va.yaw, vb.yaw, t);
+            }
             let isGhost = false;
             if (alive && !visible) {
                 const known = this._findLastVisiblePosition(va.id, this._cursor);
@@ -179,7 +201,7 @@ export class Timeline {
                     const vy = -tp.speed_bw * Math.sin(angle);
                     // シーン規約 sceneX=worldX, sceneZ=-worldY のもとで
                     // ローカル前方-Zをヘディングに向けるには rotation.y = atan2(-vx, vy)
-                    // （ships.js/actionCamera.jsと同じ導出）。
+                    // （ships.jsと同じ導出）。
                     torpedoes.push({
                         shot_id: tp.shot_id,
                         owner_id: tp.owner_id,

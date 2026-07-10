@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "ブラウザ配信されるvanilla JSモジュール群。ビルド手順は無い。このファイルは`node`でcinematicPlanner.js等を直接importして検証する(verify_cinematic.mjs)ためだけに存在し、Node向けのESM解決スコープをこのディレクトリ配下に限定する。<script type=module>で読み込むブラウザ側の動作には影響しない。"
+}

@@ -1,10 +1,12 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { OrbitControls } from '../vendor/three/examples/jsm/controls/OrbitControls.js';
 import { buildTerrain } from './terrain.js';
+import { TerrainHeightField } from './terrainHeightField.js';
 import { createShipMesh, updateShipTransform, updateShipScale, DEFAULT_DISPLAY_OPTIONS } from './ships.js';
 import { Timeline } from './playback.js';
 import { EffectsManager } from './effects.js';
-import { ActionCameraController } from './actionCamera.js';
+import { buildCutList } from './cinematicPlanner.js';
+import { CinematicCameraController, ACTION_CUT_TYPES } from './cinematicCamera.js';
 import {
     OFFMAP_SENTINEL_X,
     OFFMAP_SENTINEL_Y,
@@ -12,6 +14,7 @@ import {
     AMBIENT_LIGHT_INTENSITY,
     SUN_LIGHT_INTENSITY,
     HEMI_LIGHT_INTENSITY,
+    CAMERA_FOV_DEG,
 } from './constants.js';
 
 const uploadSection = document.getElementById('uploadSection');
@@ -36,6 +39,7 @@ const labelBadgeToggle = document.getElementById('labelBadgeToggle');
 const labelPlayerNameToggle = document.getElementById('labelPlayerNameToggle');
 const labelShipNameToggle = document.getElementById('labelShipNameToggle');
 const hpGaugeToggle = document.getElementById('hpGaugeToggle');
+const highlightNormalSpeedToggle = document.getElementById('highlightNormalSpeedToggle');
 
 function isWebGLAvailable() {
     try {
@@ -175,7 +179,7 @@ function initViewer(timeline, minimapImage) {
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(BACKGROUND_COLOR);
 
-    const camera = new THREE.PerspectiveCamera(50, width / height, 1, half * 6 + 500);
+    const camera = new THREE.PerspectiveCamera(CAMERA_FOV_DEG, width / height, 1, half * 6 + 500);
     camera.position.set(0, half * 1.4, half * 1.1);
     camera.lookAt(0, 0, 0);
 
@@ -198,6 +202,10 @@ function initViewer(timeline, minimapImage) {
 
     const terrain = buildTerrain(minimapImage, timeline.meta);
     scene.add(terrain);
+    // シネマティックカメラの島遮蔽回避(cinematicCamera.js)が見た目のterrain.jsと
+    // 同じ高さ計算を参照できるよう、同じTerrainHeightFieldを使う
+    const terrainHeightField = new TerrainHeightField(minimapImage, timeline.meta);
+    const heightSampler = (x, y) => terrainHeightField.heightAt(x, y);
 
     const relationById = new Map(timeline.meta.players.map((p) => [p.ship_id, p.relation]));
     const maxHealthById = new Map(timeline.meta.players.map((p) => [p.ship_id, p.max_health || 1]));
@@ -241,16 +249,39 @@ function initViewer(timeline, minimapImage) {
     };
 
     const effects = new EffectsManager(scene, relationById);
-    const actionCamera = new ActionCameraController();
-    let cameraMode = 'overview'; // 'overview' | 'action'
+    // カット表(EDL)はタイムライン読込時に一度だけ決定的に生成する（シークしても再計算不要、
+    // 同一リプレイなら常に同一のカメラワークになる）
+    const cutList = buildCutList(timeline);
+    const cinematicCamera = new CinematicCameraController(cutList, heightSampler);
+    let cameraMode = 'overview'; // 'overview' | 'cinematic'
 
     cameraModeBtn.onclick = () => {
-        cameraMode = cameraMode === 'overview' ? 'action' : 'overview';
-        cameraModeBtn.textContent = cameraMode === 'overview' ? 'カメラ: 固定俯瞰' : 'カメラ: アクション追跡';
+        cameraMode = cameraMode === 'overview' ? 'cinematic' : 'overview';
+        cameraModeBtn.textContent = cameraMode === 'overview' ? 'カメラ: 固定俯瞰' : 'カメラ: シネマティック';
+        // シネマティック中はOrbitControlsのユーザー入力を無効化する（カメラ位置/向きは
+        // cinematicCameraが直接制御するため）。固定俯瞰へ戻す際はユーザー操作を復帰させる
+        controls.enabled = cameraMode === 'overview';
         if (cameraMode === 'overview') {
             controls.target.set(0, 0, 0);
         }
     };
+
+    // 「見せ場等速」: シネマティックカメラで倍速以上の再生中、ENGAGEMENT/TORPEDO/KILL/
+    // FIRE/IMPACTなどの演出カメラカットに入っている間だけ一時的に等速(1x)へ戻す。
+    // 速度選択(speedSelect)自体は変更しない（ユーザーが選んだ巡航速度はそのまま保持し、
+    // 演出カット中だけ実際の時間の進みを1xに間引く）。
+    let highlightNormalSpeedEnabled = highlightNormalSpeedToggle.checked;
+    highlightNormalSpeedToggle.onchange = () => {
+        highlightNormalSpeedEnabled = highlightNormalSpeedToggle.checked;
+    };
+
+    function effectivePlaybackSpeed() {
+        if (cameraMode === 'cinematic' && highlightNormalSpeedEnabled && playback.speed > 1) {
+            const cut = cinematicCamera.cutAt(playback.time);
+            if (cut && ACTION_CUT_TYPES.has(cut.type)) return 1;
+        }
+        return playback.speed;
+    }
 
     function handleResize() {
         const w = canvasContainer.clientWidth;
@@ -268,9 +299,12 @@ function initViewer(timeline, minimapImage) {
 
     const playback = { playing: false, time: 0, speed: 1 };
 
+    // シーン(メッシュ・エフェクト・UI)を更新し、シネマティックカメラが使う
+    // サンプル結果(sampled/events)を返す（同じ時刻を二重にサンプリングしないため）。
     function applyFrame(time) {
-        const frame = timeline.sample(time);
-        for (const v of frame.vehicles) {
+        const sampled = timeline.sample(time);
+        const events = timeline.activeEvents(time);
+        for (const v of sampled.vehicles) {
             const mesh = shipMeshes.get(v.id);
             if (!mesh) continue;
             const offMap = v.x === OFFMAP_SENTINEL_X && v.y === OFFMAP_SENTINEL_Y;
@@ -289,10 +323,12 @@ function initViewer(timeline, minimapImage) {
             mesh.userData.setGhostMode(v.isGhost);
         }
 
-        effects.update(timeline.activeEvents(time));
+        effects.update(events);
 
         seekBar.value = Math.round(time);
         updateTimeText(time, timeline.duration);
+
+        return { sampled, events };
     }
 
     applyFrame(0);
@@ -304,22 +340,28 @@ function initViewer(timeline, minimapImage) {
         lastTs = ts;
 
         if (playback.playing) {
-            playback.time = Math.min(timeline.duration, playback.time + delta * playback.speed);
-            applyFrame(playback.time);
+            playback.time = Math.min(timeline.duration, playback.time + delta * effectivePlaybackSpeed());
             if (playback.time >= timeline.duration) {
                 playback.playing = false;
                 playPauseBtn.textContent = '再生';
             }
         }
 
-        // アクションモードの時だけtargetを強制上書きする（固定俯瞰では
-        // ユーザーのOrbitControlsパン操作を尊重し、targetを触らない）
-        if (cameraMode === 'action') {
-            const camTarget = actionCamera.update(timeline, playback.time, delta, cameraMode);
-            controls.target.set(camTarget.x, 0, camTarget.z);
+        // 毎フレーム再サンプルする（一時停止中も静止したposeへ収束させるため）。
+        // Timeline.sample()はカーソルキャッシュ済みで同一時刻の再呼び出しは軽量。
+        const { sampled, events } = applyFrame(playback.time);
+
+        if (cameraMode === 'cinematic') {
+            // シネマティック中はカメラのposition/向きをcinematicCameraが直接制御する。
+            // OrbitControls.update()はcamera.lookAt(controls.target)を呼んで向きを
+            // 上書きしてしまうため、このモードでは呼ばない（switch時にenabled=falseも設定済み）
+            const pose = cinematicCamera.update(playback.time, delta, sampled.vehicles, events);
+            camera.position.set(pose.position.x, pose.position.y, pose.position.z);
+            camera.lookAt(pose.target.x, pose.target.y, pose.target.z);
+        } else {
+            controls.update();
         }
 
-        controls.update();
         renderer.render(scene, camera);
         animationHandle = requestAnimationFrame(tick);
     }
