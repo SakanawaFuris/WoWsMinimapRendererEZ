@@ -63,8 +63,8 @@
 |---|---|
 | V0〜V6 | `tools/cinema_recorder/gen_snapshots.mjs` の `SCHEMA_CONFIG`(実物XML全文をコメントに貼る) |
 | K1〜K3, T1 | `tools/cinema_recorder/win/record_replay.py` の `KEYS` / `TIMINGS` |
-| V4(座標系) | `SCHEMA_CONFIG.worldToClient` と 3D_VIEWER_PLAN.md セクション8.4 |
-| D1/D2の結果 | 3D_VIEWER_PLAN.md セクション8.7 進捗ログ(成立/不成立で以後の方針が変わる) |
+| V4(座標系) | `SCHEMA_CONFIG.worldToClient` と PLAN.md(同ディレクトリ) セクション8.4 |
+| D1/D2の結果 | PLAN.md(同ディレクトリ) セクション8.7 進捗ログ(成立/不成立で以後の方針が変わる) |
 
 **一番手っ取り早い共有方法**: 実物 `_params` の全文と、A3/B7でメモした値を
 そのまま次のClaudeセッションに貼り付ける。SCHEMA_CONFIGへの反映はこちらでやる。
