@@ -115,8 +115,13 @@ class RendererBase:
             manifest = self.resman.load_json("manifest.json", "spaces")
             manifest = manifest[map_name]
         except (KeyError, JSONDecodeError):
-            manifest = self.resman.load_json("manifest.json", "spaces", True)
-            manifest = manifest[map_name]
+            try:
+                manifest = self.resman.load_json("manifest.json", "spaces", True)
+                manifest = manifest[map_name]
+            except KeyError:
+                import logging
+                logging.warning(f"Unknown map '{map_name}', using default manifest values.")
+                manifest = [760, 1600, 0.475]
 
         (
             self.minimap_size,
