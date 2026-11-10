@@ -1,0 +1,10 @@
+# 改行コード: 原則 LF（サーバーの Linux で動かすため）
+* text=auto eol=lf
+
+# ゲームクライアントから取り出したデータ・マップの素材は、取り出したままのバイト列で保存する（改行を変えない）
+replay_unpack_extra*/** -text
+renderer_patch/resources/** -text
+
+# Windows 用のファイル（中身を変えない）
+*.bat -text
+*.iss -text
