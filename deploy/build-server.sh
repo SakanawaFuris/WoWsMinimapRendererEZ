@@ -6,7 +6,7 @@
 #           shared/ へのリンク（videos など）は、呼ばれる前に作られている。
 #
 # 組み立ての順番（あとのものが前のものを上書きする）:
-#   1. requirements-server.txt で pip install（サーバーの venv の pip freeze をそのまま固定したもの）
+#   1. requirements-server.txt で pip install --no-deps（サーバーの venv の pip freeze をそのまま固定したもの）
 #   2. renderer_patch/            → renderer パッケージに上書き（release.yml と同じ）
 #   3. replay_unpack_extra*/      → replay_unpack の versions/<版>/ に追加（release.yml と同じ）
 #        15_2_0             = replay_unpack_extra/ そのもの
@@ -22,7 +22,10 @@ set -euo pipefail
 
 echo "[build] venv を作ります"
 python3 -m venv .venv
-.venv/bin/pip install --no-input --disable-pip-version-check --quiet -r requirements-server.txt
+# requirements-server.txt は pip freeze なので、依存パッケージも全部版を固定して書いてある。
+# minimap-renderer が宣言している依存（imageio-ffmpeg の版など）は今の組み合わせと合わないため、
+# 依存関係の解決はしないで、書いてあるものをそのまま入れる（--no-deps）。
+.venv/bin/pip install --no-input --disable-pip-version-check --quiet --no-deps -r requirements-server.txt
 
 SP=$(.venv/bin/python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')
 [[ -d $SP/renderer && -d $SP/replay_unpack ]] || { echo "renderer / replay_unpack が入っていません: $SP" >&2; exit 1; }
