@@ -8,3 +8,6 @@ renderer_patch/resources/** -text
 # Windows 用のファイル（中身を変えない）
 *.bat -text
 *.iss -text
+
+# 動いていた venv から写したファイルは、そのままのバイト列で保存する
+server_overlay/** -text
