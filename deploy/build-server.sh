@@ -10,7 +10,7 @@
 #   2. renderer_patch/            → renderer パッケージに上書き（release.yml と同じ）
 #   3. replay_unpack_extra*/      → replay_unpack の versions/<版>/ に追加（release.yml と同じ）
 #        15_2_0             = replay_unpack_extra/ そのもの
-#        <版>（例: 15_7_0） = replay_unpack_extra/ ＋ replay_unpack_extra_<版>/scripts
+#        <版>（例: 15_7_0） = replay_unpack_extra/ ＋ replay_unpack_extra_<版>/ の中身（scripts/ と、あれば *.py）
 #   4. server_overlay/site-packages/ → site-packages に上書き
 #        2026-11-10 まで動いていた venv（venv_linux）に手で入れてあった更新をそのまま写したもの。
 #        2〜3 に組み込み直したら、ここから消してよい。
@@ -43,7 +43,8 @@ for d in replay_unpack_extra_*/; do
   [[ $ver =~ ^[0-9]+_[0-9]+_[0-9]+$ ]] || { echo "版の名前が読めません: $d" >&2; exit 1; }
   mkdir -p "$V/$ver"
   cp -r replay_unpack_extra/. "$V/$ver/"
-  cp -r "${d}scripts" "$V/$ver/"
+  # scripts/ と、その版だけで変える .py（例: 15_10_0 の battle_controller.py）を上に重ねる
+  cp -r "${d}." "$V/$ver/"
   echo "[build]   $ver"
 done
 

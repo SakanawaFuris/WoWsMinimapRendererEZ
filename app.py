@@ -210,6 +210,36 @@ def version_sort_key(v):
     except:
         return (0,)
 
+def _load_resource_extra(renderer_dir, name):
+    """renderer/resources/<name>_extra.json を読む（無ければ空）。"""
+    path = os.path.join(renderer_dir, 'resources', f'{name}_extra.json')
+    if not os.path.exists(path):
+        return {}
+    with open(path, 'r', encoding='utf-8') as f:
+        return json.load(f)
+
+
+def _merge_resource_extra(renderer_dir, name):
+    """renderer/resources/<name>.json に <name>_extra.json の足りない項目を足す。"""
+    extra = _load_resource_extra(renderer_dir, name)
+    if not extra:
+        return
+    path = os.path.join(renderer_dir, 'resources', f'{name}.json')
+    with open(path, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+    # modernizations.json だけは {"modernizations": {...}} の形
+    target = data.setdefault('modernizations', {}) if name == 'modernizations' else data
+    added = 0
+    for k, v in extra.items():
+        if k not in target:
+            target[k] = v
+            added += 1
+    if added:
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False)
+    print(f"{name}.json: extra +{added}")
+
+
 def merge_ships_to_default():
     """全バージョンのships.jsonを統合してデフォルトを最新化する"""
     try:
@@ -236,10 +266,22 @@ def merge_ships_to_default():
                     with open(ships_path, 'r', encoding='utf-8') as f:
                         merged.update(json.load(f))
 
+        # tools/gen_resources.py で作った「上流のデータに無い項目」（<名前>_extra.json）を足す。
+        # 今ある項目は変えない（足りないものだけ足す）。
+        ship_extra = _load_resource_extra(renderer_dir, 'ships')
+        added = 0
+        for k, v in ship_extra.items():
+            if k not in merged:
+                merged[k] = v
+                added += 1
+
         if merged:
             with open(default_path, 'w', encoding='utf-8') as f:
                 json.dump(merged, f, ensure_ascii=False)
-            print(f"ships.json merged: {len(merged)} ships")
+            print(f"ships.json merged: {len(merged)} ships (extra +{added})")
+
+        for name in ('abilities', 'planes', 'projectiles', 'units', 'exteriors', 'modernizations'):
+            _merge_resource_extra(renderer_dir, name)
 
         # achievements.json も同様にマージ
         merged_ach = {}

@@ -1,0 +1,1654 @@
+{
+ "3247355152": {
+  "PCY001_CrashCrew.Default": {
+   "workTime": 200.0
+  },
+  "PCY009_CrashCrewPremium.Default_Gold": {
+   "workTime": 200.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "Default_Gold"
+  },
+  "params_id_to_index": {
+   "4284653488": "PCY009",
+   "4293042096": "PCY001"
+  },
+  "params_id_to_subtype": {
+   "4284653488": "Default_Gold",
+   "4293042096": "Default"
+  }
+ },
+ "3320755920": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.B_Gold": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY014_SmokeGeneratorPremium.Lvl_9_Gold": {
+   "workTime": 20.0
+  },
+  "PCY016_SonarSearchPremium.C_4_7": {
+   "distShip": 133.3333,
+   "workTime": 100.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "10": "PCY016_SonarSearchPremium",
+   "6": "PCY014_SmokeGeneratorPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "10": "C_4_7",
+   "6": "Lvl_9_Gold",
+   "8": "B_Gold"
+  },
+  "params_id_to_index": {
+   "4277313456": "PCY016",
+   "4279410608": "PCY014",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4277313456": "C_4_7",
+   "4279410608": "Lvl_9_Gold",
+   "4283604912": "B_Gold",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "3330226128": {
+  "PCY009_CrashCrewPremium.B_UK_Germany_Gold": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.UK_CL_PREM": {
+   "regenerationHPSpeed": 0.02,
+   "workTime": 20.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_UK_Germany_Gold",
+   "8": "UK_CL_PREM"
+  },
+  "params_id_to_index": {
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4283604912": "UK_CL_PREM",
+   "4284653488": "B_UK_Germany_Gold"
+  }
+ },
+ "3331241168": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.Suzuya_fast": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY012_FighterPremium.Fighter_3": {
+   "workTime": 60.0
+  },
+  "PCY016_SonarSearchPremium.C_8_10": {
+   "distShip": 166.6666,
+   "workTime": 100.0
+  },
+  "PCY022_ArtilleryBoosterPremium.Suzuya_MBRB": {
+   "workTime": 15.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "10": "PCY016_SonarSearchPremium",
+   "4": "PCY022_ArtilleryBoosterPremium",
+   "8": "PCY010_RegenCrewPremium",
+   "9": "PCY012_FighterPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "10": "C_8_10",
+   "4": "Suzuya_MBRB",
+   "8": "Suzuya_fast",
+   "9": "Fighter_3"
+  },
+  "params_id_to_index": {
+   "4271022000": "PCY022",
+   "4277313456": "PCY016",
+   "4281507760": "PCY012",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4271022000": "Suzuya_MBRB",
+   "4277313456": "C_8_10",
+   "4281507760": "Fighter_3",
+   "4283604912": "Suzuya_fast",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "3331274160": {
+  "PCY009_CrashCrewPremium.B_Gold": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.B_Gold": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY012_FighterPremium.Fighter_3": {
+   "workTime": 60.0
+  },
+  "PCY013_SpotterPremium.Default": {
+   "artilleryDistCoeff": 1.2,
+   "workTime": 100.0
+  },
+  "PCY022_ArtilleryBoosterPremium.SPA_Victoria": {
+   "workTime": 30.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "1": "PCY013_SpotterPremium",
+   "4": "PCY022_ArtilleryBoosterPremium",
+   "8": "PCY010_RegenCrewPremium",
+   "9": "PCY012_FighterPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_Gold",
+   "1": "Default",
+   "4": "SPA_Victoria",
+   "8": "B_Gold",
+   "9": "Fighter_3"
+  },
+  "params_id_to_index": {
+   "4271022000": "PCY022",
+   "4280459184": "PCY013",
+   "4281507760": "PCY012",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4271022000": "SPA_Victoria",
+   "4280459184": "Default",
+   "4281507760": "Fighter_3",
+   "4283604912": "B_Gold",
+   "4284653488": "B_Gold"
+  }
+ },
+ "3332323152": {
+  "PCY009_CrashCrewPremium.B_UK_Germany_Gold": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.C_Gold": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_UK_Germany_Gold",
+   "8": "C_Gold"
+  },
+  "params_id_to_index": {
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4283604912": "C_Gold",
+   "4284653488": "B_UK_Germany_Gold"
+  }
+ },
+ "3332356080": {
+  "PCY037_CrashCrewAuto.CV": {
+   "workTime": 30.0
+  },
+  "PCY038_FighterAuto.CV_USA_8": {
+   "workTime": 600.0
+  },
+  "id_to_index": {
+   "0": "PCY037_CrashCrewAuto",
+   "9": "PCY038_FighterAuto"
+  },
+  "id_to_subtype": {
+   "0": "CV",
+   "9": "CV_USA_8"
+  },
+  "params_id_to_index": {
+   "4254244784": "PCY038",
+   "4255293360": "PCY037"
+  },
+  "params_id_to_subtype": {
+   "4254244784": "CV_USA_8",
+   "4255293360": "CV"
+  }
+ },
+ "3340678352": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.C_Gold": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY014_SmokeGeneratorPremium.PAZ_INCHEON": {
+   "workTime": 30.0
+  },
+  "PCY018_TorpedoReloaderPremium.PAZ_CA": {
+   "workTime": 1.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "11": "PCY018_TorpedoReloaderPremium",
+   "6": "PCY014_SmokeGeneratorPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "11": "PAZ_CA",
+   "6": "PAZ_INCHEON",
+   "8": "C_Gold"
+  },
+  "params_id_to_index": {
+   "4275216304": "PCY018",
+   "4279410608": "PCY014",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4275216304": "PAZ_CA",
+   "4279410608": "PAZ_INCHEON",
+   "4283604912": "C_Gold",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "3341760464": {
+  "PCY009_CrashCrewPremium.B_UK_Germany_Gold": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.B_Gold": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_UK_Germany_Gold",
+   "8": "B_Gold"
+  },
+  "params_id_to_index": {
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4283604912": "B_Gold",
+   "4284653488": "B_UK_Germany_Gold"
+  }
+ },
+ "3488528080": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.C_Gold": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY014_SmokeGeneratorPremium.Ota_smoke": {
+   "workTime": 30.0
+  },
+  "PCY015_SpeedBoosterPremium.JAP_CC_OTA": {
+   "workTime": 180.0
+  },
+  "PCY048_SubmarineLocator.C_9_10": {
+   "distShip": 233.3333,
+   "workTime": 20.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "41": "PCY048_SubmarineLocator",
+   "6": "PCY014_SmokeGeneratorPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "3": "JAP_CC_OTA",
+   "41": "C_9_10",
+   "6": "Ota_smoke",
+   "8": "C_Gold"
+  },
+  "params_id_to_index": {
+   "4243759024": "PCY048",
+   "4278362032": "PCY015",
+   "4279410608": "PCY014",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4243759024": "C_9_10",
+   "4278362032": "JAP_CC_OTA",
+   "4279410608": "Ota_smoke",
+   "4283604912": "C_Gold",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "3518969840": {
+  "PCY009_CrashCrewPremium.B_USA_Gold": {
+   "workTime": 20.0
+  },
+  "PCY010_RegenCrewPremium.B_Colorado_Gold": {
+   "regenerationHPSpeed": 0.0066,
+   "workTime": 28.0
+  },
+  "PCY012_FighterPremium.Fighter_4": {
+   "workTime": 60.0
+  },
+  "PCY013_SpotterPremium.Wisconsin_Faster": {
+   "artilleryDistCoeff": 1.2,
+   "workTime": 70.0
+  },
+  "PCY082_SupportMG.Almirante_Perez": {
+   "workTime": 50.0
+  },
+  "PCY083_SupportAux.Almirante_Perez": {
+   "workTime": 50.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "1": "PCY013_SpotterPremium",
+   "57": "PCY082_SupportMG",
+   "58": "PCY083_SupportAux",
+   "8": "PCY010_RegenCrewPremium",
+   "9": "PCY012_FighterPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_USA_Gold",
+   "1": "Wisconsin_Faster",
+   "57": "Almirante_Perez",
+   "58": "Almirante_Perez",
+   "8": "B_Colorado_Gold",
+   "9": "Fighter_4"
+  },
+  "params_id_to_index": {
+   "4207058864": "PCY083",
+   "4208107440": "PCY082",
+   "4280459184": "PCY013",
+   "4281507760": "PCY012",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4207058864": "Almirante_Perez",
+   "4208107440": "Almirante_Perez",
+   "4280459184": "Wisconsin_Faster",
+   "4281507760": "Fighter_4",
+   "4283604912": "B_Colorado_Gold",
+   "4284653488": "B_USA_Gold"
+  }
+ },
+ "3519985392": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.C_Gold_less_charge": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY012_FighterPremium.Fighter_4": {
+   "workTime": 60.0
+  },
+  "PCY013_SpotterPremium.Default": {
+   "artilleryDistCoeff": 1.2,
+   "workTime": 100.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "1": "PCY013_SpotterPremium",
+   "8": "PCY010_RegenCrewPremium",
+   "9": "PCY012_FighterPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "1": "Default",
+   "8": "C_Gold_less_charge",
+   "9": "Fighter_4"
+  },
+  "params_id_to_index": {
+   "4280459184": "PCY013",
+   "4281507760": "PCY012",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4280459184": "Default",
+   "4281507760": "Fighter_4",
+   "4283604912": "C_Gold_less_charge",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "3520017872": {
+  "PCY009_CrashCrewPremium.B_USSR": {
+   "workTime": 10.0
+  },
+  "PCY010_RegenCrewPremium.C_Gold": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY012_FighterPremium.Fighter_4": {
+   "workTime": 60.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "8": "PCY010_RegenCrewPremium",
+   "9": "PCY012_FighterPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_USSR",
+   "8": "C_Gold",
+   "9": "Fighter_4"
+  },
+  "params_id_to_index": {
+   "4281507760": "PCY012",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4281507760": "Fighter_4",
+   "4283604912": "C_Gold",
+   "4284653488": "B_USSR"
+  }
+ },
+ "3529422032": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.C_Gold": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY015_SpeedBoosterPremium.Default": {
+   "workTime": 120.0
+  },
+  "PCY020_RLSSearchPremium.PAZ_10_Taejong": {
+   "distShip": 283.33,
+   "workTime": 40.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "12": "PCY020_RLSSearchPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "12": "PAZ_10_Taejong",
+   "3": "Default",
+   "8": "C_Gold"
+  },
+  "params_id_to_index": {
+   "4273119152": "PCY020",
+   "4278362032": "PCY015",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4273119152": "PAZ_10_Taejong",
+   "4278362032": "Default",
+   "4283604912": "C_Gold",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "3529455312": {
+  "PCY009_CrashCrewPremium.B_Japan_Gold": {
+   "workTime": 10.0
+  },
+  "PCY010_RegenCrewPremium.B_Gold": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY012_FighterPremium.Fighter_4": {
+   "workTime": 60.0
+  },
+  "PCY013_SpotterPremium.Default": {
+   "artilleryDistCoeff": 1.2,
+   "workTime": 100.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "1": "PCY013_SpotterPremium",
+   "8": "PCY010_RegenCrewPremium",
+   "9": "PCY012_FighterPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_Japan_Gold",
+   "1": "Default",
+   "8": "B_Gold",
+   "9": "Fighter_4"
+  },
+  "params_id_to_index": {
+   "4280459184": "PCY013",
+   "4281507760": "PCY012",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4280459184": "Default",
+   "4281507760": "Fighter_4",
+   "4283604912": "B_Gold",
+   "4284653488": "B_Japan_Gold"
+  }
+ },
+ "3530437840": {
+  "PCY009_CrashCrewPremium.D_Gold": {
+   "workTime": 5.0
+  },
+  "PCY015_SpeedBoosterPremium.FR_DD_8_10_PREM": {
+   "workTime": 180.0
+  },
+  "PCY022_ArtilleryBoosterPremium.FR_DD_Gold": {
+   "workTime": 15.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "4": "PCY022_ArtilleryBoosterPremium"
+  },
+  "id_to_subtype": {
+   "0": "D_Gold",
+   "3": "FR_DD_8_10_PREM",
+   "4": "FR_DD_Gold"
+  },
+  "params_id_to_index": {
+   "4271022000": "PCY022",
+   "4278362032": "PCY015",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4271022000": "FR_DD_Gold",
+   "4278362032": "FR_DD_8_10_PREM",
+   "4284653488": "D_Gold"
+  }
+ },
+ "3530470832": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.C_Gold": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY012_FighterPremium.Fighter_4": {
+   "workTime": 60.0
+  },
+  "PCY013_SpotterPremium.Default": {
+   "artilleryDistCoeff": 1.2,
+   "workTime": 100.0
+  },
+  "PCY015_SpeedBoosterPremium.Default": {
+   "workTime": 120.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "1": "PCY013_SpotterPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "8": "PCY010_RegenCrewPremium",
+   "9": "PCY012_FighterPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "1": "Default",
+   "3": "Default",
+   "8": "C_Gold",
+   "9": "Fighter_4"
+  },
+  "params_id_to_index": {
+   "4278362032": "PCY015",
+   "4280459184": "PCY013",
+   "4281507760": "PCY012",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4278362032": "Default",
+   "4280459184": "Default",
+   "4281507760": "Fighter_4",
+   "4283604912": "C_Gold",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "3530503632": {
+  "PCY009_CrashCrewPremium.B_Gold": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.USSR_C_Sevastopol": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 60.0
+  },
+  "PCY012_FighterPremium.Fighter_4": {
+   "workTime": 60.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "8": "PCY010_RegenCrewPremium",
+   "9": "PCY012_FighterPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_Gold",
+   "8": "USSR_C_Sevastopol",
+   "9": "Fighter_4"
+  },
+  "params_id_to_index": {
+   "4281507760": "PCY012",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4281507760": "Fighter_4",
+   "4283604912": "USSR_C_Sevastopol",
+   "4284653488": "B_Gold"
+  }
+ },
+ "3531486416": {
+  "PCY009_CrashCrewPremium.D_Gold": {
+   "workTime": 5.0
+  },
+  "PCY014_SmokeGeneratorPremium.Default_Datong": {
+   "workTime": 20.0
+  },
+  "PCY015_SpeedBoosterPremium.Default": {
+   "workTime": 120.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "6": "PCY014_SmokeGeneratorPremium"
+  },
+  "id_to_subtype": {
+   "0": "D_Gold",
+   "3": "Default",
+   "6": "Default_Datong"
+  },
+  "params_id_to_index": {
+   "4278362032": "PCY015",
+   "4279410608": "PCY014",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4278362032": "Default",
+   "4279410608": "Default_Datong",
+   "4284653488": "D_Gold"
+  }
+ },
+ "3539908432": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.Le_Havre": {
+   "regenerationHPSpeed": 0.006,
+   "workTime": 28.0
+  },
+  "PCY015_SpeedBoosterPremium.FR_CR_8_9_10_PREM": {
+   "workTime": 180.0
+  },
+  "PCY016_SonarSearchPremium.C_8_10": {
+   "distShip": 166.6666,
+   "workTime": 100.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "10": "PCY016_SonarSearchPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "10": "C_8_10",
+   "3": "FR_CR_8_9_10_PREM",
+   "8": "Le_Havre"
+  },
+  "params_id_to_index": {
+   "4277313456": "PCY016",
+   "4278362032": "PCY015",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4277313456": "C_8_10",
+   "4278362032": "FR_CR_8_9_10_PREM",
+   "4283604912": "Le_Havre",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "3539940688": {
+  "PCY009_CrashCrewPremium.B_UK_Germany_Gold": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.B_RN_Almirante_Perez": {
+   "regenerationHPSpeed": 0.006,
+   "workTime": 28.0
+  },
+  "PCY082_SupportMG.Almirante_Perez": {
+   "workTime": 50.0
+  },
+  "PCY083_SupportAux.Almirante_Perez": {
+   "workTime": 50.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "57": "PCY082_SupportMG",
+   "58": "PCY083_SupportAux",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_UK_Germany_Gold",
+   "57": "Almirante_Perez",
+   "58": "Almirante_Perez",
+   "8": "B_RN_Almirante_Perez"
+  },
+  "params_id_to_index": {
+   "4207058864": "PCY083",
+   "4208107440": "PCY082",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4207058864": "Almirante_Perez",
+   "4208107440": "Almirante_Perez",
+   "4283604912": "B_RN_Almirante_Perez",
+   "4284653488": "B_UK_Germany_Gold"
+  }
+ },
+ "3539940816": {
+  "PCY009_CrashCrewPremium.B_Gold": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.B_Gold": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_Gold",
+   "8": "B_Gold"
+  },
+  "params_id_to_index": {
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4283604912": "B_Gold",
+   "4284653488": "B_Gold"
+  }
+ },
+ "3540923824": {
+  "PCY009_CrashCrewPremium.D_Gold": {
+   "workTime": 5.0
+  },
+  "PCY014_SmokeGeneratorPremium.Halcon": {
+   "workTime": 10.0
+  },
+  "PCY015_SpeedBoosterPremium.Default": {
+   "workTime": 120.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "6": "PCY014_SmokeGeneratorPremium"
+  },
+  "id_to_subtype": {
+   "0": "D_Gold",
+   "3": "Default",
+   "6": "Halcon"
+  },
+  "params_id_to_index": {
+   "4278362032": "PCY015",
+   "4279410608": "PCY014",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4278362032": "Default",
+   "4279410608": "Halcon",
+   "4284653488": "D_Gold"
+  }
+ },
+ "3540989744": {
+  "PCY009_CrashCrewPremium.B_UK_Germany_Gold": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.B_Colorado_Gold": {
+   "regenerationHPSpeed": 0.0066,
+   "workTime": 28.0
+  },
+  "PCY015_SpeedBoosterPremium.FR_BB_PREM": {
+   "workTime": 180.0
+  },
+  "PCY016_SonarSearchPremium.C_8_10": {
+   "distShip": 166.6666,
+   "workTime": 100.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "10": "PCY016_SonarSearchPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_UK_Germany_Gold",
+   "10": "C_8_10",
+   "3": "FR_BB_PREM",
+   "8": "B_Colorado_Gold"
+  },
+  "params_id_to_index": {
+   "4277313456": "PCY016",
+   "4278362032": "PCY015",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4277313456": "C_8_10",
+   "4278362032": "FR_BB_PREM",
+   "4283604912": "B_Colorado_Gold",
+   "4284653488": "B_UK_Germany_Gold"
+  }
+ },
+ "3542070992": {
+  "PCY037_CrashCrewAuto.CV": {
+   "workTime": 30.0
+  },
+  "PCY038_FighterAuto.CV_JAP_6": {
+   "workTime": 600.0
+  },
+  "id_to_index": {
+   "0": "PCY037_CrashCrewAuto",
+   "9": "PCY038_FighterAuto"
+  },
+  "id_to_subtype": {
+   "0": "CV",
+   "9": "CV_JAP_6"
+  },
+  "params_id_to_index": {
+   "4254244784": "PCY038",
+   "4255293360": "PCY037"
+  },
+  "params_id_to_subtype": {
+   "4254244784": "CV_JAP_6",
+   "4255293360": "CV"
+  }
+ },
+ "3543054320": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.C_Gold_6_8": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY012_FighterPremium.Fighter_3": {
+   "workTime": 60.0
+  },
+  "PCY013_SpotterPremium.Default": {
+   "artilleryDistCoeff": 1.2,
+   "workTime": 100.0
+  },
+  "PCY014_SmokeGeneratorPremium.US_Honolulu": {
+   "workTime": 30.0
+  },
+  "PCY016_SonarSearchPremium.C_4_7": {
+   "distShip": 133.3333,
+   "workTime": 100.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "1": "PCY013_SpotterPremium",
+   "10": "PCY016_SonarSearchPremium",
+   "6": "PCY014_SmokeGeneratorPremium",
+   "8": "PCY010_RegenCrewPremium",
+   "9": "PCY012_FighterPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "1": "Default",
+   "10": "C_4_7",
+   "6": "US_Honolulu",
+   "8": "C_Gold_6_8",
+   "9": "Fighter_3"
+  },
+  "params_id_to_index": {
+   "4277313456": "PCY016",
+   "4279410608": "PCY014",
+   "4280459184": "PCY013",
+   "4281507760": "PCY012",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4277313456": "C_4_7",
+   "4279410608": "US_Honolulu",
+   "4280459184": "Default",
+   "4281507760": "Fighter_3",
+   "4283604912": "C_Gold_6_8",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "3549869360": {
+  "PCY009_CrashCrewPremium.Orzel_Crash_Crew": {
+   "workTime": 15.0
+  },
+  "PCY015_SpeedBoosterPremium.EU_SS_Orzel": {
+   "workTime": 120.0
+  },
+  "PCY048_SubmarineLocator.Orzel_Locator": {
+   "distShip": 200.0,
+   "workTime": 60.0
+  },
+  "PCY080_AirstrikeCountermeasures.Orzel_SS_TEST": {
+   "workTime": 10.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "30": "PCY080_AirstrikeCountermeasures",
+   "41": "PCY048_SubmarineLocator"
+  },
+  "id_to_subtype": {
+   "0": "Orzel_Crash_Crew",
+   "3": "EU_SS_Orzel",
+   "30": "Orzel_SS_TEST",
+   "41": "Orzel_Locator"
+  },
+  "params_id_to_index": {
+   "4210204592": "PCY080",
+   "4243759024": "PCY048",
+   "4278362032": "PCY015",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4210204592": "Orzel_SS_TEST",
+   "4243759024": "Orzel_Locator",
+   "4278362032": "EU_SS_Orzel",
+   "4284653488": "Orzel_Crash_Crew"
+  }
+ },
+ "3550426320": {
+  "PCY009_CrashCrewPremium.B_DE_LIM": {
+   "workTime": 10.0
+  },
+  "PCY010_RegenCrewPremium.PAZ_D_Jiuhua": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 60.0
+  },
+  "PCY016_SonarSearchPremium.UKDD_6_10": {
+   "distShip": 100.0,
+   "workTime": 180.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "10": "PCY016_SonarSearchPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_DE_LIM",
+   "10": "UKDD_6_10",
+   "8": "PAZ_D_Jiuhua"
+  },
+  "params_id_to_index": {
+   "4277313456": "PCY016",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4277313456": "UKDD_6_10",
+   "4283604912": "PAZ_D_Jiuhua",
+   "4284653488": "B_DE_LIM"
+  }
+ },
+ "3552458512": {
+  "PCY009_CrashCrewPremium.D_Gold": {
+   "workTime": 5.0
+  },
+  "PCY014_SmokeGeneratorPremium.DE_Lvl_8_Gold": {
+   "workTime": 20.0
+  },
+  "PCY015_SpeedBoosterPremium.Default": {
+   "workTime": 120.0
+  },
+  "PCY016_SonarSearchPremium.C_8_10": {
+   "distShip": 166.6666,
+   "workTime": 100.0
+  },
+  "PCY022_ArtilleryBoosterPremium.Ned_Almonde": {
+   "workTime": 15.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "10": "PCY016_SonarSearchPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "4": "PCY022_ArtilleryBoosterPremium",
+   "6": "PCY014_SmokeGeneratorPremium"
+  },
+  "id_to_subtype": {
+   "0": "D_Gold",
+   "10": "C_8_10",
+   "3": "Default",
+   "4": "Ned_Almonde",
+   "6": "DE_Lvl_8_Gold"
+  },
+  "params_id_to_index": {
+   "4271022000": "PCY022",
+   "4277313456": "PCY016",
+   "4278362032": "PCY015",
+   "4279410608": "PCY014",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4271022000": "Ned_Almonde",
+   "4277313456": "C_8_10",
+   "4278362032": "Default",
+   "4279410608": "DE_Lvl_8_Gold",
+   "4284653488": "D_Gold"
+  }
+ },
+ "4178556720": {
+  "PCY037_CrashCrewAuto.CV": {
+   "workTime": 30.0
+  },
+  "PCY038_FighterAuto.CV_GER_10": {
+   "workTime": 600.0
+  },
+  "id_to_index": {
+   "0": "PCY037_CrashCrewAuto",
+   "9": "PCY038_FighterAuto"
+  },
+  "id_to_subtype": {
+   "0": "CV",
+   "9": "CV_GER_10"
+  },
+  "params_id_to_index": {
+   "4254244784": "PCY038",
+   "4255293360": "PCY037"
+  },
+  "params_id_to_subtype": {
+   "4254244784": "CV_GER_10",
+   "4255293360": "CV"
+  }
+ },
+ "4256052496": {
+  "PXY112_SmokeGeneratorPremium.Bermuda_Scnellboot": {
+   "workTime": 15.0
+  },
+  "id_to_index": {
+   "6": "PXY112_SmokeGeneratorPremium"
+  },
+  "id_to_subtype": {
+   "6": "Bermuda_Scnellboot"
+  },
+  "params_id_to_index": {
+   "4176649488": "PXY112"
+  },
+  "params_id_to_subtype": {
+   "4176649488": "Bermuda_Scnellboot"
+  }
+ },
+ "4267586832": {
+  "PXY112_SmokeGeneratorPremium.Bermuda_Monaghan": {
+   "workTime": 25.0
+  },
+  "PXY113_CrashCrewPremium.Bermuda_Bots": {
+   "workTime": 1.0
+  },
+  "id_to_index": {
+   "0": "PXY113_CrashCrewPremium",
+   "6": "PXY112_SmokeGeneratorPremium"
+  },
+  "id_to_subtype": {
+   "0": "Bermuda_Bots",
+   "6": "Bermuda_Monaghan"
+  },
+  "params_id_to_index": {
+   "4175600912": "PXY113",
+   "4176649488": "PXY112"
+  },
+  "params_id_to_subtype": {
+   "4175600912": "Bermuda_Bots",
+   "4176649488": "Bermuda_Monaghan"
+  }
+ },
+ "4270798096": {
+  "PXY014_RegenCrew.Bermuda_JeanBart_Musashi": {
+   "regenerationHPSpeed": 0.01,
+   "workTime": 30.0
+  },
+  "PXY113_CrashCrewPremium.Bermuda_Bots": {
+   "workTime": 1.0
+  },
+  "id_to_index": {
+   "0": "PXY113_CrashCrewPremium",
+   "8": "PXY014_RegenCrew"
+  },
+  "id_to_subtype": {
+   "0": "Bermuda_Bots",
+   "8": "Bermuda_JeanBart_Musashi"
+  },
+  "params_id_to_index": {
+   "4175600912": "PXY113",
+   "4279409936": "PXY014"
+  },
+  "params_id_to_subtype": {
+   "4175600912": "Bermuda_Bots",
+   "4279409936": "Bermuda_JeanBart_Musashi"
+  }
+ },
+ "4271813904": {
+  "PXY014_RegenCrew.Bermuda_Kronshtadt": {
+   "regenerationHPSpeed": 0.01,
+   "workTime": 25.0
+  },
+  "PXY113_CrashCrewPremium.Bermuda_Bots": {
+   "workTime": 1.0
+  },
+  "id_to_index": {
+   "0": "PXY113_CrashCrewPremium",
+   "8": "PXY014_RegenCrew"
+  },
+  "id_to_subtype": {
+   "0": "Bermuda_Bots",
+   "8": "Bermuda_Kronshtadt"
+  },
+  "params_id_to_index": {
+   "4175600912": "PXY113",
+   "4279409936": "PXY014"
+  },
+  "params_id_to_subtype": {
+   "4175600912": "Bermuda_Bots",
+   "4279409936": "Bermuda_Kronshtadt"
+  }
+ },
+ "4272895248": {
+  "PXY014_RegenCrew.Bermuda_JeanBart_Musashi": {
+   "regenerationHPSpeed": 0.01,
+   "workTime": 30.0
+  },
+  "PXY113_CrashCrewPremium.Bermuda_Bots": {
+   "workTime": 1.0
+  },
+  "id_to_index": {
+   "0": "PXY113_CrashCrewPremium",
+   "8": "PXY014_RegenCrew"
+  },
+  "id_to_subtype": {
+   "0": "Bermuda_Bots",
+   "8": "Bermuda_JeanBart_Musashi"
+  },
+  "params_id_to_index": {
+   "4175600912": "PXY113",
+   "4279409936": "PXY014"
+  },
+  "params_id_to_subtype": {
+   "4175600912": "Bermuda_Bots",
+   "4279409936": "Bermuda_JeanBart_Musashi"
+  }
+ },
+ "4273943824": {
+  "PXY113_CrashCrewPremium.Bermuda_Bots": {
+   "workTime": 1.0
+  },
+  "id_to_index": {
+   "0": "PXY113_CrashCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "Bermuda_Bots"
+  },
+  "params_id_to_index": {
+   "4175600912": "PXY113"
+  },
+  "params_id_to_subtype": {
+   "4175600912": "Bermuda_Bots"
+  }
+ },
+ "4274959664": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.EU_CA_HIGHLVL": {
+   "regenerationHPSpeed": 0.0066,
+   "workTime": 28.0
+  },
+  "PCY064_SpeedBoosterPremium_TimeBased.EU_CA_TIRFING": {},
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY064_SpeedBoosterPremium_TimeBased",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "3": "EU_CA_TIRFING",
+   "8": "EU_CA_HIGHLVL"
+  },
+  "params_id_to_index": {
+   "4226981808": "PCY064",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4226981808": "EU_CA_TIRFING",
+   "4283604912": "EU_CA_HIGHLVL",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "4274992912": {
+  "PCY009_CrashCrewPremium.B_NED": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.NED_BB_B": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_NED",
+   "8": "NED_BB_B"
+  },
+  "params_id_to_index": {
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4283604912": "NED_BB_B",
+   "4284653488": "B_NED"
+  }
+ },
+ "4276008240": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.EU_CA_HIGHLVL": {
+   "regenerationHPSpeed": 0.0066,
+   "workTime": 28.0
+  },
+  "PCY064_SpeedBoosterPremium_TimeBased.EU_CA_KRITI": {},
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY064_SpeedBoosterPremium_TimeBased",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "3": "EU_CA_KRITI",
+   "8": "EU_CA_HIGHLVL"
+  },
+  "params_id_to_index": {
+   "4226981808": "PCY064",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4226981808": "EU_CA_KRITI",
+   "4283604912": "EU_CA_HIGHLVL",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "4276041488": {
+  "PCY009_CrashCrewPremium.B_NED": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.NED_BB_B": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_NED",
+   "8": "NED_BB_B"
+  },
+  "params_id_to_index": {
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4283604912": "NED_BB_B",
+   "4284653488": "B_NED"
+  }
+ },
+ "4277056816": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.EU_CA_LOWLVL": {
+   "regenerationHPSpeed": 0.0066,
+   "workTime": 28.0
+  },
+  "PCY064_SpeedBoosterPremium_TimeBased.EU_CA_LOW": {},
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY064_SpeedBoosterPremium_TimeBased",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "3": "EU_CA_LOW",
+   "8": "EU_CA_LOWLVL"
+  },
+  "params_id_to_index": {
+   "4226981808": "PCY064",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4226981808": "EU_CA_LOW",
+   "4283604912": "EU_CA_LOWLVL",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "4277090064": {
+  "PCY009_CrashCrewPremium.B_NED": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.NED_BB_B": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY012_FighterPremium.Fighter_4": {
+   "workTime": 60.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "8": "PCY010_RegenCrewPremium",
+   "9": "PCY012_FighterPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_NED",
+   "8": "NED_BB_B",
+   "9": "Fighter_4"
+  },
+  "params_id_to_index": {
+   "4281507760": "PCY012",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4281507760": "Fighter_4",
+   "4283604912": "NED_BB_B",
+   "4284653488": "B_NED"
+  }
+ },
+ "4278105392": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.EU_CA_LOWLVL": {
+   "regenerationHPSpeed": 0.0066,
+   "workTime": 28.0
+  },
+  "PCY064_SpeedBoosterPremium_TimeBased.EU_CA_LOW": {},
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY064_SpeedBoosterPremium_TimeBased",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "3": "EU_CA_LOW",
+   "8": "EU_CA_LOWLVL"
+  },
+  "params_id_to_index": {
+   "4226981808": "PCY064",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4226981808": "EU_CA_LOW",
+   "4283604912": "EU_CA_LOWLVL",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "4278138640": {
+  "PCY009_CrashCrewPremium.B_NED": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.NED_BB_B": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "PCY012_FighterPremium.Fighter_4": {
+   "workTime": 60.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "8": "PCY010_RegenCrewPremium",
+   "9": "PCY012_FighterPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_NED",
+   "8": "NED_BB_B",
+   "9": "Fighter_4"
+  },
+  "params_id_to_index": {
+   "4281507760": "PCY012",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4281507760": "Fighter_4",
+   "4283604912": "NED_BB_B",
+   "4284653488": "B_NED"
+  }
+ },
+ "4279153968": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.EU_CA_LOWLVL": {
+   "regenerationHPSpeed": 0.0066,
+   "workTime": 28.0
+  },
+  "PCY064_SpeedBoosterPremium_TimeBased.EU_CA_LOW": {},
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY064_SpeedBoosterPremium_TimeBased",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "3": "EU_CA_LOW",
+   "8": "EU_CA_LOWLVL"
+  },
+  "params_id_to_index": {
+   "4226981808": "PCY064",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4226981808": "EU_CA_LOW",
+   "4283604912": "EU_CA_LOWLVL",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "4280169808": {
+  "PCY009_CrashCrewPremium.D_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.PAM_DD_MID_Fast": {
+   "regenerationHPSpeed": 0.01,
+   "workTime": 20.0
+  },
+  "PCY015_SpeedBoosterPremium.PAM_DD_Low": {
+   "workTime": 120.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "D_Gold",
+   "3": "PAM_DD_Low",
+   "8": "PAM_DD_MID_Fast"
+  },
+  "params_id_to_index": {
+   "4278362032": "PCY015",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4278362032": "PAM_DD_Low",
+   "4283604912": "PAM_DD_MID_Fast",
+   "4284653488": "D_Gold"
+  }
+ },
+ "4280202544": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.EU_CA_LOWLVL": {
+   "regenerationHPSpeed": 0.0066,
+   "workTime": 28.0
+  },
+  "PCY064_SpeedBoosterPremium_TimeBased.EU_CA_LOW": {},
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY064_SpeedBoosterPremium_TimeBased",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "3": "EU_CA_LOW",
+   "8": "EU_CA_LOWLVL"
+  },
+  "params_id_to_index": {
+   "4226981808": "PCY064",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4226981808": "EU_CA_LOW",
+   "4283604912": "EU_CA_LOWLVL",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "4281218384": {
+  "PCY009_CrashCrewPremium.D_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.PAM_DD_MID_Fast": {
+   "regenerationHPSpeed": 0.01,
+   "workTime": 20.0
+  },
+  "PCY015_SpeedBoosterPremium.PAM_DD_Low": {
+   "workTime": 120.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY015_SpeedBoosterPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "D_Gold",
+   "3": "PAM_DD_Low",
+   "8": "PAM_DD_MID_Fast"
+  },
+  "params_id_to_index": {
+   "4278362032": "PCY015",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4278362032": "PAM_DD_Low",
+   "4283604912": "PAM_DD_MID_Fast",
+   "4284653488": "D_Gold"
+  }
+ },
+ "4284396848": {
+  "PCY009_CrashCrewPremium.CV_CA_CL_Gold": {
+   "workTime": 5.0
+  },
+  "PCY010_RegenCrewPremium.EU_CA_HIGHLVL": {
+   "regenerationHPSpeed": 0.0066,
+   "workTime": 28.0
+  },
+  "PCY064_SpeedBoosterPremium_TimeBased.EU_CA_VANADIS": {},
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "3": "PCY064_SpeedBoosterPremium_TimeBased",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "CV_CA_CL_Gold",
+   "3": "EU_CA_VANADIS",
+   "8": "EU_CA_HIGHLVL"
+  },
+  "params_id_to_index": {
+   "4226981808": "PCY064",
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4226981808": "EU_CA_VANADIS",
+   "4283604912": "EU_CA_HIGHLVL",
+   "4284653488": "CV_CA_CL_Gold"
+  }
+ },
+ "4284430096": {
+  "PCY009_CrashCrewPremium.B_NED": {
+   "workTime": 15.0
+  },
+  "PCY010_RegenCrewPremium.NED_BB_B": {
+   "regenerationHPSpeed": 0.005,
+   "workTime": 28.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium",
+   "8": "PCY010_RegenCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "B_NED",
+   "8": "NED_BB_B"
+  },
+  "params_id_to_index": {
+   "4283604912": "PCY010",
+   "4284653488": "PCY009"
+  },
+  "params_id_to_subtype": {
+   "4283604912": "NED_BB_B",
+   "4284653488": "B_NED"
+  }
+ },
+ "4290000144": {
+  "PCY001_CrashCrew.Default": {
+   "workTime": 200.0
+  },
+  "PCY009_CrashCrewPremium.Default_Gold": {
+   "workTime": 200.0
+  },
+  "id_to_index": {
+   "0": "PCY009_CrashCrewPremium"
+  },
+  "id_to_subtype": {
+   "0": "Default_Gold"
+  },
+  "params_id_to_index": {
+   "4284653488": "PCY009",
+   "4293042096": "PCY001"
+  },
+  "params_id_to_subtype": {
+   "4284653488": "Default_Gold",
+   "4293042096": "Default"
+  }
+ }
+}

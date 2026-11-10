@@ -1,0 +1,333 @@
+{
+ "4170370992": {
+  "index": "PCM118",
+  "modifiers": {
+   "GTShotDelay": 0.85,
+   "missileTimeBetweenShotsCoeff": 0.85,
+   "vulnerabilityMissile": 1.15
+  }
+ },
+ "4171419568": {
+  "index": "PCM117",
+  "modifiers": {
+   "lastChanceReloadCoefficient": 0.45,
+   "vulnerabilityAll": 1.25
+  }
+ },
+ "4172468144": {
+  "index": "PCM116",
+  "modifiers": {
+   "SGRudderPower": 1.3,
+   "SGRudderTime": 0.7
+  }
+ },
+ "4173516720": {
+  "index": "PCM115",
+  "modifiers": {
+   "visibilityFactor": 0.85
+  }
+ },
+ "4174565296": {
+  "index": "PCM114",
+  "modifiers": {
+   "ConsumablesWorkTime": 1.5,
+   "additionalConsumables": -1,
+   "engineBackwardForsagePower": 1.1,
+   "engineForwardForsagePower": 1.1,
+   "speedCoef": 1.1
+  }
+ },
+ "4175613872": {
+  "index": "PCM113",
+  "modifiers": {
+   "ConsumablesWorkTime": 0.6,
+   "additionalConsumables": 2,
+   "healthRegenPercent": 0.15
+  }
+ },
+ "4176662448": {
+  "index": "PCM112",
+  "modifiers": {
+   "engineBackwardForsagePower": 1.2,
+   "engineForwardForsagePower": 1.2,
+   "speedCoef": 1.2
+  }
+ },
+ "4177711024": {
+  "index": "PCM111",
+  "modifiers": {
+   "healthHullCoeff": 1.2
+  }
+ },
+ "4178759600": {
+  "index": "PCM110",
+  "modifiers": {
+   "citadelDamageMultiplierCSAP": 1.2,
+   "missileDamageCoeff": 1.1,
+   "missilesSearchRadiusCoeff": 0.6
+  }
+ },
+ "4179808176": {
+  "index": "PCM109",
+  "modifiers": {
+   "GMDamageCoeff": 0.7,
+   "burnChanceGMGSMultiplier": 4.0,
+   "missileDamageCoeffIfOnFire": 1.5,
+   "torpedoDamageCoeffIfOnFire": 1.5
+  }
+ },
+ "4180856752": {
+  "index": "PCM108",
+  "modifiers": {
+   "missileRangeCoefficient": 1.15,
+   "missileSpeedMultiplier": 1.05,
+   "torpedoRangeCoefficient": 1.25,
+   "torpedoSpeedMultiplier": 1.1
+  }
+ },
+ "4181905328": {
+  "index": "PCM107",
+  "modifiers": {
+   "GMShotDelay": 0.9,
+   "GSShotDelay": 0.95
+  }
+ },
+ "4182953904": {
+  "index": "PCM106",
+  "modifiers": {
+   "GMIdealRadius": 0.94,
+   "GMShotDelay": 0.94,
+   "smokeGeneratorAdditionalConsumables": -2
+  }
+ },
+ "4184002480": {
+  "index": "PCM105",
+  "modifiers": {
+   "AAAuraDamage": {
+    "AirCarrier": 1.15,
+    "Auxiliary": 1.15,
+    "Battleship": 1.15,
+    "Cruiser": 1.15,
+    "Destroyer": 1.15,
+    "Submarine": 1.15
+   },
+   "GMShotDelay": 0.9,
+   "asReloadTimeCoeff": 0.85
+  }
+ },
+ "4185051056": {
+  "index": "PCM104",
+  "modifiers": {
+   "submarineLocatorReloadCoeff": 0.8
+  }
+ },
+ "4186099632": {
+  "index": "PCM103",
+  "modifiers": {
+   "subsEnergyFreezeWorkTimeCoeff": 1.2
+  }
+ },
+ "4187148208": {
+  "index": "PCM102",
+  "modifiers": {
+   "vulnerabilityDc": 0.85
+  }
+ },
+ "4188196784": {
+  "index": "PCM101",
+  "modifiers": {
+   "torpedoDamageCoeff": 1.07
+  }
+ },
+ "4189245360": {
+  "index": "PCM100",
+  "modifiers": {
+   "vulnerabilityBurn": 0.95,
+   "vulnerabilityFlood": 0.95
+  }
+ },
+ "4190293936": {
+  "index": "PCM099",
+  "modifiers": {
+   "asAdditionalChargesCombined": 1,
+   "asMaxDistCoeff": 1.08,
+   "bombHEAlphaDamageMultiplier": 1.1
+  }
+ },
+ "4191342512": {
+  "index": "PCM098",
+  "modifiers": {
+   "GMMaxDist": 0.92,
+   "GMRotationSpeed": {
+    "AirCarrier": 2.0,
+    "Auxiliary": 2.0,
+    "Battleship": 2.0,
+    "Cruiser": 2.0,
+    "Destroyer": 2.0,
+    "Submarine": 2.0
+   },
+   "GMShotDelay": 0.94,
+   "boostCoeffForsage": 0.12
+  }
+ },
+ "4192391088": {
+  "index": "PCM097",
+  "modifiers": {
+   "planeTorpedoArmingTimeCoeff": 0.9,
+   "torpedoBomberHealth": 1.15,
+   "torpedoDamageCoeff": 1.1
+  }
+ },
+ "4193439664": {
+  "index": "PCM096",
+  "modifiers": {
+   "ConsumablesWorkTime": 0.75,
+   "GMAPDamageCoeff": 1.075,
+   "GMIdealRadius": 0.9
+  }
+ },
+ "4194488240": {
+  "index": "PCM095",
+  "modifiers": {
+   "smokeGeneratorAdditionalConsumables": 2,
+   "smokeGeneratorReloadCoeff": 0.45
+  }
+ },
+ "4195536816": {
+  "index": "PCM094",
+  "modifiers": {
+   "additionalConsumables": 1,
+   "boostCoeffForsage": 0.08,
+   "regeneratedHPPartCoef": 0.25
+  }
+ },
+ "4196585392": {
+  "index": "PCM093",
+  "modifiers": {
+   "planeHealthCoeff": 1.15,
+   "planeSpawnTime": 0.95,
+   "planeSpeed": 1.05
+  }
+ },
+ "4275227920": {
+  "index": "PXM018",
+  "modifiers": {
+   "allyShieldRegenerationReloadCoeff": 0.875,
+   "shieldRegenerationReloadCoeff": 0.875
+  }
+ },
+ "4276276496": {
+  "index": "PXM017",
+  "modifiers": {
+   "ConsumablesWorkTime": 1.075,
+   "consumableCapacityCoeff": 1.075
+  }
+ },
+ "4277325072": {
+  "index": "PXM016",
+  "modifiers": {
+   "allConsumableReloadTime": 0.925
+  }
+ },
+ "4278373648": {
+  "index": "PXM015",
+  "modifiers": {
+   "shieldMaxHpCoeff": 1.05
+  }
+ },
+ "4279422224": {
+  "index": "PXM014",
+  "modifiers": {
+   "shieldRegenCoeff": 1.2
+  }
+ },
+ "4280470800": {
+  "index": "PXM013",
+  "modifiers": {
+   "shieldRegenerationDelayCoeff": 0.875
+  }
+ },
+ "4281519376": {
+  "index": "PXM012",
+  "modifiers": {
+   "healthHullCoeff": 1.1
+  }
+ },
+ "4282567952": {
+  "index": "PXM011",
+  "modifiers": {
+   "visibilityFactor": 0.75,
+   "visibilityFactorByPlane": 0.75,
+   "visibilityFactorInSmoke": 0.75
+  }
+ },
+ "4283616528": {
+  "index": "PXM010",
+  "modifiers": {
+   "speedCoef": 1.2
+  }
+ },
+ "4284665104": {
+  "index": "PXM009",
+  "modifiers": {
+   "GSAlphaFactor": 1.15,
+   "GSShieldFactor": 1.15
+  }
+ },
+ "4285713680": {
+  "index": "PXM008",
+  "modifiers": {
+   "missileRangeCoefficient": 1.25,
+   "torpedoRangeCoefficient": 1.25
+  }
+ },
+ "4286762256": {
+  "index": "PXM007",
+  "modifiers": {
+   "missileSpeedMultiplier": 1.15,
+   "torpedoSpeedMultiplier": 1.15
+  }
+ },
+ "4287810832": {
+  "index": "PXM006",
+  "modifiers": {
+   "GTShotDelay": 0.95,
+   "missileReloadCoeff": 0.95
+  }
+ },
+ "4288859408": {
+  "index": "PXM005",
+  "modifiers": {
+   "floodChanceFactor": 1.15,
+   "missileBurnChanceBonus": 0.15
+  }
+ },
+ "4289907984": {
+  "index": "PXM004",
+  "modifiers": {
+   "GLShotDelay": 0.975,
+   "GMShotDelay": 0.975
+  }
+ },
+ "4290956560": {
+  "index": "PXM003",
+  "modifiers": {
+   "GLMaxDist": 1.25,
+   "GMMaxDist": 1.25
+  }
+ },
+ "4292005136": {
+  "index": "PXM002",
+  "modifiers": {
+   "GLShieldFactor": 1.15,
+   "GMShieldFactor": 1.15
+  }
+ },
+ "4293053712": {
+  "index": "PXM001",
+  "modifiers": {
+   "GLAlphaFactor": 1.05,
+   "GMAlphaFactor": 1.05
+  }
+ }
+}

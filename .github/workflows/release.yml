@@ -65,6 +65,14 @@ jobs:
           Copy-Item -Recurse -Force "replay_unpack_extra_15_7_0\scripts" "$dest157\"
           Write-Host "Copied 15_7_0 to: $dest157"
           Get-ChildItem $dest157 | Select-Object Name
+
+          # 15_10_0 は scripts/ に加えて、この版用の .py（battle_controller.py など）も重ねる
+          $dest1510 = Join-Path $base "15_10_0"
+          New-Item -ItemType Directory -Force -Path $dest1510 | Out-Null
+          Copy-Item -Recurse -Force "replay_unpack_extra\*" "$dest1510\"
+          Copy-Item -Recurse -Force "replay_unpack_extra_15_10_0\*" "$dest1510\"
+          Write-Host "Copied 15_10_0 to: $dest1510"
+          Get-ChildItem $dest1510 | Select-Object Name
         shell: pwsh
 
       - name: Write VERSION file

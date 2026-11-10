@@ -1,0 +1,2958 @@
+{
+ "3247355152": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     3339698448
+    ]
+   },
+   "A_ATBA_TIER2": {
+    "ammo_list": [
+     3339698448
+    ]
+   },
+   "A_ATBA_TIER3": {
+    "ammo_list": [
+     3318726928
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [],
+    "maxDist": 15000.0
+   },
+   "A_Artillery_TIER2": {
+    "ammo_list": [],
+    "maxDist": 15000.0
+   },
+   "A_Artillery_TIER3": {
+    "ammo_list": [],
+    "maxDist": 15000.0
+   },
+   "B_ATBA": {
+    "ammo_list": [
+     3338649872
+    ]
+   },
+   "B_ATBA_TIER2": {
+    "ammo_list": [
+     3317678352
+    ]
+   },
+   "B_ATBA_TIER3": {
+    "ammo_list": [
+     3317678352
+    ]
+   },
+   "B_Artillery": {
+    "ammo_list": [],
+    "maxDist": 20000.0
+   },
+   "B_Artillery_TIER2": {
+    "ammo_list": [],
+    "maxDist": 20000.0
+   },
+   "B_Artillery_TIER3": {
+    "ammo_list": [],
+    "maxDist": 20000.0
+   },
+   "C_ATBA": {
+    "ammo_list": [
+     3337601296
+    ]
+   },
+   "C_ATBA_TIER2": {
+    "ammo_list": [
+     3327115536
+    ]
+   },
+   "C_ATBA_TIER3": {
+    "ammo_list": [
+     3327115536
+    ]
+   },
+   "D_ATBA": {
+    "ammo_list": [
+     3336552720
+    ]
+   },
+   "D_ATBA_TIER2": {
+    "ammo_list": [
+     3336552720
+    ]
+   },
+   "D_ATBA_TIER3": {
+    "ammo_list": [
+     3336552720
+    ]
+   },
+   "D_Artillery": {
+    "ammo_list": [],
+    "maxDist": 14500.0
+   },
+   "D_Artillery_TIER2": {
+    "ammo_list": [],
+    "maxDist": 14500.0
+   },
+   "D_Artillery_TIER3": {
+    "ammo_list": [],
+    "maxDist": 14500.0
+   },
+   "E_ATBA": {
+    "ammo_list": [
+     3335504144
+    ]
+   },
+   "E_ATBA_TIER2": {
+    "ammo_list": [
+     3335504144
+    ]
+   },
+   "E_ATBA_TIER3": {
+    "ammo_list": [
+     3335504144
+    ]
+   }
+  },
+  "hulls": {
+   "3429641488": [
+    4,
+    2
+   ],
+   "3430690064": [
+    4,
+    2
+   ],
+   "3431738640": [
+    4,
+    2
+   ],
+   "3432787216": [
+    4,
+    2
+   ],
+   "3433835792": [
+    4,
+    2
+   ],
+   "3440127248": [
+    4,
+    2
+   ],
+   "3441175824": [
+    4,
+    2
+   ],
+   "3442224400": [
+    4,
+    2
+   ],
+   "3443272976": [
+    4,
+    2
+   ],
+   "3444321552": [
+    4,
+    2
+   ],
+   "3450613008": [
+    4,
+    2
+   ],
+   "3451661584": [
+    4,
+    2
+   ],
+   "3452710160": [
+    4,
+    2
+   ],
+   "3453758736": [
+    4,
+    2
+   ],
+   "3454807312": [
+    4,
+    2
+   ]
+  },
+  "index": "PXSC999",
+  "level": 11,
+  "name": "EXPEDITIONER",
+  "nation": "Events",
+  "species": "Cruiser"
+ },
+ "3309254640": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4276077552
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4124034032,
+     4122985456
+    ],
+    "maxDist": 23350.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3330027504": [
+    4,
+    2
+   ]
+  },
+  "index": "PASB940",
+  "level": 10,
+  "name": "WISCONSIN G",
+  "nation": "USA",
+  "species": "Battleship"
+ },
+ "3320755920": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4290757328
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     3408904912,
+     3407856336
+    ],
+    "maxDist": 15670.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3440127696": [
+    4,
+    2
+   ]
+  },
+  "index": "PJSC929",
+  "level": 9,
+  "name": "CHIKUMA SHŌ-GŌ",
+  "nation": "Japan",
+  "species": "Cruiser"
+ },
+ "3321837360": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4205822768,
+     4291806000
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4033856304,
+     4034904880
+    ],
+    "maxDist": 21210.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3516673840": [
+    4,
+    2
+   ]
+  },
+  "index": "PGSB928",
+  "level": 8,
+  "name": "EISERNER KANZLER",
+  "nation": "Germany",
+  "species": "Battleship"
+ },
+ "3330193360": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4290757584
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4194288592
+    ],
+    "maxDist": 15300.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3328978896": [
+    4,
+    2
+   ]
+  },
+  "index": "PBSC920",
+  "level": 10,
+  "name": "FEARMAW",
+  "nation": "United_Kingdom",
+  "species": "Cruiser"
+ },
+ "3330226128": {
+  "components": {
+   "A1_Artillery": {
+    "ammo_list": [
+     4242523088,
+     4241474512
+    ],
+    "maxDist": 24250.0
+   },
+   "A_ATBA": {
+    "ammo_list": [
+     4251960272
+    ]
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3327930320": [
+    4,
+    2
+   ]
+  },
+  "index": "PBSB920",
+  "level": 10,
+  "name": "CONQUEROR CLR",
+  "nation": "United_Kingdom",
+  "species": "Battleship"
+ },
+ "3330258640": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4069507792
+    ]
+   }
+  },
+  "hulls": {
+   "3337367248": [
+    4,
+    2
+   ]
+  },
+  "index": "PJSA920",
+  "level": 10,
+  "name": "AL SHINANO",
+  "nation": "Japan",
+  "species": "AirCarrier"
+ },
+ "3331208656": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4284465616,
+     4283417040
+    ],
+    "maxDist": 11528.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "3432787408": [
+    4,
+    2
+   ]
+  },
+  "index": "PRSD919",
+  "level": 9,
+  "name": "AL TASHKENT",
+  "nation": "Russia",
+  "species": "Destroyer"
+ },
+ "3331241168": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4175413456
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4177510608,
+     4176462032
+    ],
+    "maxDist": 16500.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3338415312": [
+    4,
+    2
+   ]
+  },
+  "index": "PZSC919",
+  "level": 9,
+  "name": "CHAO HENG",
+  "nation": "Pan_Asia",
+  "species": "Cruiser"
+ },
+ "3331274160": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4283417328,
+     4277125872
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4265591216,
+     4266639792
+    ],
+    "maxDist": 23900.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3452710320": [
+    4,
+    2
+   ]
+  },
+  "index": "PSSB919",
+  "level": 9,
+  "name": "VICTORIA B",
+  "nation": "Spain",
+  "species": "Battleship"
+ },
+ "3332289744": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4219453648,
+     4218405072
+    ],
+    "maxDist": 13182.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "3544984784": [
+    4,
+    2
+   ]
+  },
+  "index": "PZSC918",
+  "level": 8,
+  "name": "AL HARBIN",
+  "nation": "Pan_Asia",
+  "species": "Cruiser"
+ },
+ "3332323120": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4205822768,
+     4291806000
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4189045552,
+     4187996976
+    ],
+    "maxDist": 18460.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3517722416": [
+    4,
+    2
+   ]
+  },
+  "index": "PGSB918",
+  "level": 8,
+  "name": "SEA HOWL",
+  "nation": "Germany",
+  "species": "Battleship"
+ },
+ "3332323152": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4277125968,
+     4247765840
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4215259984,
+     4216308560
+    ],
+    "maxDist": 20000.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3541839696": [
+    4,
+    2
+   ]
+  },
+  "index": "PFSB918",
+  "level": 8,
+  "name": "FLANDRE B",
+  "nation": "France",
+  "species": "Battleship"
+ },
+ "3332323312": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4276077552
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4210017264,
+     4211065840
+    ],
+    "maxDist": 18270.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3510382576": [
+    4,
+    2
+   ]
+  },
+  "index": "PASB918",
+  "level": 8,
+  "name": "AL MASSACHUSETTS",
+  "nation": "USA",
+  "species": "Battleship"
+ },
+ "3332356080": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4054828016
+    ]
+   }
+  },
+  "hulls": {
+   "3508285424": [
+    4,
+    2
+   ]
+  },
+  "index": "PASA918",
+  "level": 8,
+  "name": "HORNET B",
+  "nation": "USA",
+  "species": "AirCarrier"
+ },
+ "3340646192": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4219454256,
+     4220502832
+    ],
+    "maxDist": 12050.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3336318768": [
+    4,
+    2
+   ]
+  },
+  "index": "PGSD910",
+  "level": 10,
+  "name": "SHARQI",
+  "nation": "Germany",
+  "species": "Destroyer"
+ },
+ "3340678352": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4276077552
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4207919312,
+     4206870736
+    ],
+    "maxDist": 16100.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3346803920": [
+    4,
+    2
+   ]
+  },
+  "index": "PZSC910",
+  "level": 10,
+  "name": "INCHEON B",
+  "nation": "Pan_Asia",
+  "species": "Cruiser"
+ },
+ "3341727696": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4275028944
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4277126096
+    ],
+    "maxDist": 15035.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "3441176528": [
+    4,
+    2
+   ]
+  },
+  "index": "PBSC909",
+  "level": 9,
+  "name": "CURSED FANG",
+  "nation": "United_Kingdom",
+  "species": "Cruiser"
+ },
+ "3341727728": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4289709040
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4034905072,
+     4033856496
+    ],
+    "maxDist": 18590.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3428593648": [
+    4,
+    2
+   ]
+  },
+  "index": "PASC909",
+  "level": 9,
+  "name": "FORT WORTH G",
+  "nation": "USA",
+  "species": "Cruiser"
+ },
+ "3341759952": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4077896144
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4082090448,
+     4081041872
+    ],
+    "maxDist": 20830.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3433835984": [
+    4,
+    2
+   ]
+  },
+  "index": "PRSB909",
+  "level": 9,
+  "name": "MAHTAGA",
+  "nation": "Russia",
+  "species": "Battleship"
+ },
+ "3341760240": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4283417328,
+     4277125872
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4239377136,
+     4240425712
+    ],
+    "maxDist": 19020.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3441176304": [
+    4,
+    2
+   ]
+  },
+  "index": "PISB909",
+  "level": 9,
+  "name": "AL MARCO POLO",
+  "nation": "Italy",
+  "species": "Battleship"
+ },
+ "3341760336": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4277125968,
+     4247765840
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4244620112,
+     4243571536
+    ],
+    "maxDist": 24520.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3435933520": [
+    4,
+    2
+   ]
+  },
+  "index": "PFSB909",
+  "level": 9,
+  "name": "DARK CORSAIR",
+  "nation": "France",
+  "species": "Battleship"
+ },
+ "3341760464": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4251960272
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4180657104,
+     4179608528
+    ],
+    "maxDist": 20860.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3439079376": [
+    4,
+    2
+   ]
+  },
+  "index": "PBSB909",
+  "level": 9,
+  "name": "MARLBOROUGH B",
+  "nation": "United_Kingdom",
+  "species": "Battleship"
+ },
+ "3341760496": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4276077552
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4279223280,
+     4280271856
+    ],
+    "maxDist": 19620.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "3429642224": [
+    4,
+    2
+   ]
+  },
+  "index": "PASB909",
+  "level": 9,
+  "name": "BIRD CRY",
+  "nation": "USA",
+  "species": "Battleship"
+ },
+ "3342776048": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4283417328
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4262445808,
+     4263494384
+    ],
+    "maxDist": 14680.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "3548131056": [
+    4,
+    2
+   ]
+  },
+  "index": "PISC908",
+  "level": 8,
+  "name": "MIRAGE",
+  "nation": "Italy",
+  "species": "Cruiser"
+ },
+ "3342808912": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4278174544,
+     4247765840
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4256154448,
+     4257203024
+    ],
+    "maxDist": 22970.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "3542888272": [
+    4,
+    2
+   ]
+  },
+  "index": "PFSB908",
+  "level": 8,
+  "name": "AL RICHELIEU",
+  "nation": "France",
+  "species": "Battleship"
+ },
+ "3342809072": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4276077552
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4206871536,
+     4283417584
+    ],
+    "maxDist": 21143.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "3520868336": [
+    4,
+    2
+   ]
+  },
+  "index": "PASB908",
+  "level": 8,
+  "name": "KHEPER",
+  "nation": "USA",
+  "species": "Battleship"
+ },
+ "3343791408": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4257202480
+    ],
+    "maxDist": 9930.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "3657182512": [
+    4,
+    2
+   ]
+  },
+  "index": "PWSD907",
+  "level": 7,
+  "name": "SCARLET STORM",
+  "nation": "Europe",
+  "species": "Destroyer"
+ },
+ "3345921744": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4284465872
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4285514448,
+     4286563024
+    ],
+    "maxDist": 12620.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "3867946704": [
+    4,
+    2
+   ]
+  },
+  "index": "PJSC905",
+  "level": 5,
+  "name": "DESERT FALCON",
+  "nation": "Japan",
+  "species": "Cruiser"
+ },
+ "3488528080": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4097819344,
+     4096770768
+    ],
+    "maxDist": 13530.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3498847952": [
+    4,
+    2
+   ]
+  },
+  "index": "PJSC769",
+  "level": 9,
+  "name": "ŌTA",
+  "nation": "Japan",
+  "species": "Cruiser"
+ },
+ "3518969840": {
+  "components": {
+   "A1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "A_ATBA": {
+    "ammo_list": [
+     4276077552
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4031759344,
+     4032807920
+    ],
+    "maxDist": 23350.0
+   }
+  },
+  "hulls": {
+   "3324784624": [
+    4,
+    2
+   ]
+  },
+  "index": "PASB740",
+  "level": 10,
+  "name": "NEW JERSEY",
+  "nation": "USA",
+  "species": "Battleship"
+ },
+ "3519985392": {
+  "components": {
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "A_ATBA": {
+    "ammo_list": [
+     4283417328
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4169122544,
+     4168073968
+    ],
+    "maxDist": 18800.0
+   }
+  },
+  "hulls": {
+   "3336318704": [
+    4,
+    2
+   ]
+  },
+  "index": "PISC739",
+  "level": 9,
+  "name": "LA SPEZIA",
+  "nation": "Italy",
+  "species": "Cruiser"
+ },
+ "3520017872": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4124033488,
+     4122984912
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4126130640,
+     4125082064
+    ],
+    "maxDist": 19380.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3527159248": [
+    4,
+    2
+   ]
+  },
+  "index": "PRSB739",
+  "level": 9,
+  "name": "SOV. ROSSIYA",
+  "nation": "Russia",
+  "species": "Battleship"
+ },
+ "3529422032": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4181704912,
+     4180656336
+    ],
+    "maxDist": 14740.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3339463888": [
+    4,
+    2
+   ]
+  },
+  "index": "PZSC730",
+  "level": 10,
+  "name": "TAEJONG",
+  "nation": "Pan_Asia",
+  "species": "Cruiser"
+ },
+ "3529422608": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4242522896,
+     4241474320
+    ],
+    "maxDist": 13410.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3267112720": [
+    4,
+    2
+   ]
+  },
+  "index": "PHSC730",
+  "level": 10,
+  "name": "UNIE",
+  "nation": "Netherlands",
+  "species": "Cruiser"
+ },
+ "3529455312": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4253008592,
+     4280271568
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4102013648,
+     4100965072
+    ],
+    "maxDist": 21730.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3527159504": [
+    4,
+    2
+   ]
+  },
+  "index": "PJSB730",
+  "level": 10,
+  "name": "TŌGASA",
+  "nation": "Japan",
+  "species": "Battleship"
+ },
+ "3530437840": {
+  "components": {
+   "AB1_Artillery": {
+    "ammo_list": [
+     4183802064,
+     4182753488
+    ],
+    "maxDist": 12782.0
+   },
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3340512464": [
+    4,
+    2
+   ]
+  },
+  "index": "PZSD729",
+  "level": 9,
+  "name": "RED HARE",
+  "nation": "Pan_Asia",
+  "species": "Destroyer"
+ },
+ "3530470608": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4270834128
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4210016464,
+     4208967888
+    ],
+    "maxDist": 17610.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3341561040": [
+    4,
+    2
+   ]
+  },
+  "index": "PZSC729",
+  "level": 9,
+  "name": "BAOTOU",
+  "nation": "Pan_Asia",
+  "species": "Cruiser"
+ },
+ "3530470832": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4254056880
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4248814000,
+     4249862576
+    ],
+    "maxDist": 18600.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3538693552": [
+    4,
+    2
+   ]
+  },
+  "index": "PSSC729",
+  "level": 9,
+  "name": "ARAGÓN",
+  "nation": "Spain",
+  "species": "Cruiser"
+ },
+ "3530471408": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4289709040
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4034905072,
+     4033856496
+    ],
+    "maxDist": 18590.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3477876720": [
+    4,
+    2
+   ]
+  },
+  "index": "PASC729",
+  "level": 9,
+  "name": "FORT WORTH",
+  "nation": "USA",
+  "species": "Cruiser"
+ },
+ "3530503632": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4268736976
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4051681744,
+     4050633168
+    ],
+    "maxDist": 18900.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3656134096": [
+    4,
+    2
+   ]
+  },
+  "index": "PRSB729",
+  "level": 9,
+  "name": "RESPUBLIKA",
+  "nation": "Russia",
+  "species": "Battleship"
+ },
+ "3531486416": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4196384976,
+     4195336400
+    ],
+    "maxDist": 12840.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3541839056": [
+    4,
+    2
+   ]
+  },
+  "index": "PZSD728",
+  "level": 8,
+  "name": "DATONG",
+  "nation": "Pan_Asia",
+  "species": "Destroyer"
+ },
+ "3531486928": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4072653520,
+     4073702096
+    ],
+    "maxDist": 11300.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3479973584": [
+    4,
+    2
+   ]
+  },
+  "index": "PJSD728",
+  "level": 8,
+  "name": "SHIGURE",
+  "nation": "Japan",
+  "species": "Destroyer"
+ },
+ "3539908432": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4147102544
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4149199696,
+     4148151120
+    ],
+    "maxDist": 20100.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3538693968": [
+    4,
+    2
+   ]
+  },
+  "index": "PFSC720",
+  "level": 10,
+  "name": "LATOUCHE-TRÉVILLE",
+  "nation": "France",
+  "species": "Cruiser"
+ },
+ "3539940688": {
+  "components": {
+   "AB1_Artillery": {
+    "ammo_list": [
+     4221550928,
+     4220502352
+    ],
+    "maxDist": 23300.0
+   },
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "AB_ATBA": {
+    "ammo_list": [
+     4251960272
+    ]
+   }
+  },
+  "hulls": {
+   "3340512592": [
+    4,
+    2
+   ]
+  },
+  "index": "PVSB720",
+  "level": 10,
+  "name": "PÉREZ GACITÚA",
+  "nation": "Pan_America",
+  "species": "Battleship"
+ },
+ "3539940816": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4195336656,
+     3334455760
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     3338650064,
+     3337601488
+    ],
+    "maxDist": 22300.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3518770640": [
+    4,
+    2
+   ]
+  },
+  "index": "PRSB720",
+  "level": 10,
+  "name": "RODINA",
+  "nation": "Russia",
+  "species": "Battleship"
+ },
+ "3539941104": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4212114160
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4189045488,
+     4187996912
+    ],
+    "maxDist": 18900.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3337367280": [
+    4,
+    2
+   ]
+  },
+  "index": "PISB720",
+  "level": 10,
+  "name": "CONTE VERDE",
+  "nation": "Italy",
+  "species": "Battleship"
+ },
+ "3540923824": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4245668272
+    ],
+    "maxDist": 12700.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3530304944": [
+    4,
+    2
+   ]
+  },
+  "index": "PSSD719",
+  "level": 9,
+  "name": "HALCÓN",
+  "nation": "Spain",
+  "species": "Destroyer"
+ },
+ "3540924208": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4285514544,
+     4284465968
+    ],
+    "maxDist": 11900.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3435933488": [
+    4,
+    2
+   ]
+  },
+  "index": "PGSD719",
+  "level": 9,
+  "name": "ZH-1",
+  "nation": "Germany",
+  "species": "Destroyer"
+ },
+ "3540957136": {
+  "components": {
+   "A1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4113548240
+    ],
+    "maxDist": 15760.0
+   }
+  },
+  "hulls": {
+   "3440127952": [
+    4,
+    2
+   ]
+  },
+  "index": "PBSC719",
+  "level": 9,
+  "name": "ABERDEEN",
+  "nation": "United_Kingdom",
+  "species": "Cruiser"
+ },
+ "3540989744": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4198482736
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4053779248,
+     4052730672
+    ],
+    "maxDist": 20820.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3434884912": [
+    4,
+    2
+   ]
+  },
+  "index": "PGSB719",
+  "level": 9,
+  "name": "FRIEDRICH CARL",
+  "nation": "Germany",
+  "species": "Battleship"
+ },
+ "3542005040": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4214210864
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4213162288,
+     4212113712
+    ],
+    "maxDist": 16200.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3338415408": [
+    4,
+    2
+   ]
+  },
+  "index": "PWSC718",
+  "level": 8,
+  "name": "REGELE CAROL I",
+  "nation": "Europe",
+  "species": "Cruiser"
+ },
+ "3542070992": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     3246375632,
+     3245327056
+    ]
+   }
+  },
+  "hulls": {
+   "3531353808": [
+    4,
+    2
+   ]
+  },
+  "index": "PJSA718",
+  "level": 8,
+  "name": "AKAGI",
+  "nation": "Japan",
+  "species": "AirCarrier"
+ },
+ "3543054064": {
+  "components": {
+   "A1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "A_ATBA": {
+    "ammo_list": [
+     4291805936
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4172268272,
+     4171219696
+    ],
+    "maxDist": 16510.0
+   }
+  },
+  "hulls": {
+   "3338415856": [
+    4,
+    2
+   ]
+  },
+  "index": "PISC717",
+  "level": 7,
+  "name": "FIUME",
+  "nation": "Italy",
+  "species": "Cruiser"
+ },
+ "3543054320": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4201628656
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4095722480,
+     4094673904
+    ],
+    "maxDist": 13260.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3500945392": [
+    4,
+    2
+   ]
+  },
+  "index": "PASC717",
+  "level": 7,
+  "name": "HONOLULU",
+  "nation": "USA",
+  "species": "Cruiser"
+ },
+ "3549869360": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4206870832
+    ],
+    "maxDist": 6000.0
+   }
+  },
+  "hulls": {
+   "4184616240": [
+    1,
+    1
+   ]
+  },
+  "index": "PWSS710",
+  "level": 10,
+  "name": "ORZEŁ",
+  "nation": "Europe",
+  "species": "Submarine"
+ },
+ "3549869840": {
+  "components": {},
+  "hulls": {
+   "3328978704": [
+    1,
+    1
+   ]
+  },
+  "index": "PHSS710",
+  "level": 10,
+  "name": "TONIJN",
+  "nation": "Netherlands",
+  "species": "Submarine"
+ },
+ "3550361040": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4282368464
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4127179216,
+     4128227792
+    ],
+    "maxDist": 12907.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3655085520": [
+    4,
+    2
+   ]
+  },
+  "index": "PRSD710",
+  "level": 10,
+  "name": "PEREDOVOY",
+  "nation": "Russia",
+  "species": "Destroyer"
+ },
+ "3550361296": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4106207952,
+     4105159376
+    ],
+    "maxDist": 12401.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3331075792": [
+    4,
+    2
+   ]
+  },
+  "index": "PJSD710",
+  "level": 10,
+  "name": "FUYUTSUKI",
+  "nation": "Japan",
+  "species": "Destroyer"
+ },
+ "3550393680": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4233085264
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4234133840,
+     4249862480
+    ],
+    "maxDist": 17800.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3555470672": [
+    4,
+    2
+   ]
+  },
+  "index": "PVSC710",
+  "level": 10,
+  "name": "ALMTE. IRÍZAR",
+  "nation": "Pan_America",
+  "species": "Cruiser"
+ },
+ "3550426320": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4164927696,
+     4163879120
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4167024848,
+     4165976272
+    ],
+    "maxDist": 20670.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3539741904": [
+    4,
+    2
+   ]
+  },
+  "index": "PZSB710",
+  "level": 10,
+  "name": "JIUHUA",
+  "nation": "Pan_Asia",
+  "species": "Battleship"
+ },
+ "3550426448": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4243571024
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4206870864,
+     4178559312
+    ],
+    "maxDist": 25310.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3655085392": [
+    4,
+    2
+   ]
+  },
+  "index": "PVSB710",
+  "level": 10,
+  "name": "SETE DE SETEMBRO",
+  "nation": "Pan_America",
+  "species": "Battleship"
+ },
+ "3551409520": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4224696688,
+     4223648112
+    ],
+    "maxDist": 12100.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3551276400": [
+    4,
+    2
+   ]
+  },
+  "index": "PUSD709",
+  "level": 9,
+  "name": "CAYUGA",
+  "nation": "Commonwealth",
+  "species": "Destroyer"
+ },
+ "3551475120": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4253008304,
+     4254056880
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4256154032,
+     4255105456
+    ],
+    "maxDist": 19020.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3551276464": [
+    4,
+    2
+   ]
+  },
+  "index": "PSSB709",
+  "level": 9,
+  "name": "TRIUNFANTE",
+  "nation": "Spain",
+  "species": "Battleship"
+ },
+ "3552458512": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4250911504,
+     4249862928
+    ],
+    "maxDist": 11690.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3350998800": [
+    4,
+    2
+   ]
+  },
+  "index": "PHSD708",
+  "level": 8,
+  "name": "PH. VAN ALMONDE",
+  "nation": "Netherlands",
+  "species": "Destroyer"
+ },
+ "3552524080": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4205822768,
+     4291806000
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4033856304,
+     4034904880
+    ],
+    "maxDist": 21210.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3510382384": [
+    4,
+    2
+   ]
+  },
+  "index": "PGSB708",
+  "level": 8,
+  "name": "BISMARCK '41",
+  "nation": "Germany",
+  "species": "Battleship"
+ },
+ "3552524240": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4251960272
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4135568336,
+     4134519760
+    ],
+    "maxDist": 17100.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3520868304": [
+    4,
+    2
+   ]
+  },
+  "index": "PBSB708",
+  "level": 8,
+  "name": "PRINCE OF WALES",
+  "nation": "United_Kingdom",
+  "species": "Battleship"
+ },
+ "4178556720": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4291806000,
+     4233085744
+    ]
+   }
+  },
+  "hulls": {
+   "3507236656": [
+    4,
+    2
+   ]
+  },
+  "index": "PGSA111",
+  "level": 11,
+  "name": "OSWALD BOELCKE",
+  "nation": "Germany",
+  "species": "AirCarrier"
+ },
+ "4179015408": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4119839472
+    ],
+    "maxDist": 10500.0
+   }
+  },
+  "hulls": {
+   "4179373808": [
+    1,
+    1
+   ]
+  },
+  "index": "PISS110",
+  "level": 10,
+  "name": "PIETRO CALVI",
+  "nation": "Italy",
+  "species": "Submarine"
+ },
+ "4181112560": {
+  "components": {
+   "AB_Artillery": {
+    "ammo_list": [
+     4119839472
+    ],
+    "maxDist": 9500.0
+   }
+  },
+  "hulls": {
+   "4181470960": [
+    1,
+    1
+   ],
+   "4182519536": [
+    1,
+    1
+   ]
+  },
+  "index": "PISS108",
+  "level": 8,
+  "name": "PIETRO MICCA",
+  "nation": "Italy",
+  "species": "Submarine"
+ },
+ "4183209712": {
+  "components": {
+   "AB_Artillery": {
+    "ammo_list": [
+     4190094064
+    ],
+    "maxDist": 8500.0
+   }
+  },
+  "hulls": {
+   "4183568112": [
+    1,
+    1
+   ],
+   "4184616688": [
+    1,
+    1
+   ]
+  },
+  "index": "PISS106",
+  "level": 6,
+  "name": "FOCA",
+  "nation": "Italy",
+  "species": "Submarine"
+ },
+ "4256052496": {
+  "components": {},
+  "hulls": {
+   "4246482192": [
+    1,
+    2
+   ]
+  },
+  "index": "PXSD037",
+  "level": 10,
+  "name": "PREMONITION",
+  "nation": "Events",
+  "species": "Destroyer"
+ },
+ "4267586832": {
+  "components": {
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "4282133776": [
+    4,
+    2
+   ]
+  },
+  "index": "PXSD026",
+  "level": 10,
+  "name": "FEVER",
+  "nation": "Events",
+  "species": "Destroyer"
+ },
+ "4270798096": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     3331309840,
+     3330261264
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     3942629648
+    ],
+    "maxDist": 16000.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "4283182352": [
+    4,
+    2
+   ]
+  },
+  "index": "PXSB023",
+  "level": 10,
+  "name": "WRATH",
+  "nation": "Events",
+  "species": "Battleship"
+ },
+ "4271813904": {
+  "components": {
+   "A1_Artillery": {
+    "ammo_list": [
+     3889152272
+    ],
+    "maxDist": 14000.0
+   },
+   "A1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "A_ATBA": {
+    "ammo_list": [
+     3332358416,
+     3333406992
+    ]
+   }
+  },
+  "hulls": {
+   "4284230928": [
+    4,
+    2
+   ]
+  },
+  "index": "PXSC022",
+  "level": 10,
+  "name": "COMPULSION",
+  "nation": "Events",
+  "species": "Cruiser"
+ },
+ "4272862928": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     4253008592
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     4118790864,
+     4117742288
+    ],
+    "maxDist": 16791.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3313250000": [
+    4,
+    2
+   ]
+  },
+  "index": "PJSC021",
+  "level": 11,
+  "name": "KURAMA",
+  "nation": "Japan",
+  "species": "Cruiser"
+ },
+ "4272895248": {
+  "components": {
+   "A1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "A_ATBA": {
+    "ammo_list": [
+     3334455568,
+     3329212688
+    ]
+   }
+  },
+  "hulls": {
+   "4285279504": [
+    4,
+    2
+   ]
+  },
+  "index": "PXSB021",
+  "level": 10,
+  "name": "OBSESSION",
+  "nation": "Events",
+  "species": "Battleship"
+ },
+ "4273943824": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     3340747024
+    ]
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "4286328080": [
+    4,
+    2
+   ]
+  },
+  "index": "PXSB020",
+  "level": 11,
+  "name": "OBLIVION",
+  "nation": "Events",
+  "species": "Battleship"
+ },
+ "4274926928": {
+  "components": {
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "AB2_FireControl": {
+    "maxDistCoef": 1.1
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4230988112
+    ],
+    "maxDist": 11280.0
+   }
+  },
+  "hulls": {
+   "3445370192": [
+    4,
+    2
+   ],
+   "3446418768": [
+    4,
+    2
+   ]
+  },
+  "index": "PVSD019",
+  "level": 9,
+  "name": "NUEVA ESPARTA",
+  "nation": "Pan_America",
+  "species": "Destroyer"
+ },
+ "4274959664": {
+  "components": {
+   "AB_Artillery": {
+    "ammo_list": [
+     4235182384,
+     4287611184
+    ],
+    "maxDist": 13000.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "B_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "3553373488": [
+    4,
+    2
+   ],
+   "3554422064": [
+    4,
+    2
+   ]
+  },
+  "index": "PWSC019",
+  "level": 9,
+  "name": "TIRFING",
+  "nation": "Europe",
+  "species": "Cruiser"
+ },
+ "4274992912": {
+  "components": {
+   "AB_ATBA": {
+    "ammo_list": [
+     3332358928
+    ]
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     3334456080,
+     3333407504
+    ],
+    "maxDist": 17900.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "B_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "4273745680": [
+    4,
+    2
+   ],
+   "4274794256": [
+    4,
+    2
+   ]
+  },
+  "index": "PHSB019",
+  "level": 9,
+  "name": "EENHOORN",
+  "nation": "Netherlands",
+  "species": "Battleship"
+ },
+ "4275975504": {
+  "components": {
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "AB2_FireControl": {
+    "maxDistCoef": 1.1
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4235182416
+    ],
+    "maxDist": 11000.0
+   }
+  },
+  "hulls": {
+   "3530304848": [
+    4,
+    2
+   ],
+   "3531353424": [
+    4,
+    2
+   ]
+  },
+  "index": "PVSD018",
+  "level": 8,
+  "name": "CUAUHTÉMOC",
+  "nation": "Pan_America",
+  "species": "Destroyer"
+ },
+ "4276008240": {
+  "components": {
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "AB2_FireControl": {
+    "maxDistCoef": 1.1
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4211065136,
+     4210016560
+    ],
+    "maxDist": 12730.0
+   }
+  },
+  "hulls": {
+   "3550227760": [
+    4,
+    2
+   ],
+   "3551276336": [
+    4,
+    2
+   ]
+  },
+  "index": "PWSC018",
+  "level": 8,
+  "name": "KRITI",
+  "nation": "Europe",
+  "species": "Cruiser"
+ },
+ "4276041488": {
+  "components": {
+   "AB_ATBA": {
+    "ammo_list": [
+     4232037136
+    ]
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4234134288,
+     4233085712
+    ],
+    "maxDist": 17180.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "B_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "4287377168": [
+    4,
+    2
+   ],
+   "4288425744": [
+    4,
+    2
+   ]
+  },
+  "index": "PHSB018",
+  "level": 8,
+  "name": "PRINS MAURITS",
+  "nation": "Netherlands",
+  "species": "Battleship"
+ },
+ "4277024080": {
+  "components": {
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "AB2_FireControl": {
+    "maxDistCoef": 1.1
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4227842384
+    ],
+    "maxDist": 10900.0
+   }
+  },
+  "hulls": {
+   "3660328272": [
+    4,
+    2
+   ],
+   "3661376848": [
+    4,
+    2
+   ]
+  },
+  "index": "PVSD017",
+  "level": 7,
+  "name": "MARCÍLIO DIAS",
+  "nation": "Pan_America",
+  "species": "Destroyer"
+ },
+ "4277056816": {
+  "components": {
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "AB2_FireControl": {
+    "maxDistCoef": 1.1
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4208967984,
+     4207919408
+    ],
+    "maxDist": 12454.0
+   }
+  },
+  "hulls": {
+   "4185664816": [
+    4,
+    2
+   ],
+   "4186713392": [
+    4,
+    2
+   ]
+  },
+  "index": "PWSC017",
+  "level": 7,
+  "name": "HEL",
+  "nation": "Europe",
+  "species": "Cruiser"
+ },
+ "4277090064": {
+  "components": {
+   "AB_ATBA": {
+    "ammo_list": [
+     4235182864
+    ]
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4237280016,
+     4236231440
+    ],
+    "maxDist": 16454.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "B_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "4289474320": [
+    4,
+    2
+   ],
+   "4290522896": [
+    4,
+    2
+   ]
+  },
+  "index": "PHSB017",
+  "level": 7,
+  "name": "GRAAF VAN EGMONT",
+  "nation": "Netherlands",
+  "species": "Battleship"
+ },
+ "4278072656": {
+  "components": {
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "AB2_FireControl": {
+    "maxDistCoef": 1.1
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4224696656
+    ],
+    "maxDist": 10630.0
+   }
+  },
+  "hulls": {
+   "4181470544": [
+    4,
+    2
+   ],
+   "4182519120": [
+    4,
+    2
+   ]
+  },
+  "index": "PVSD016",
+  "level": 6,
+  "name": "CERVANTES",
+  "nation": "Pan_America",
+  "species": "Destroyer"
+ },
+ "4278105392": {
+  "components": {
+   "AB_Artillery": {
+    "ammo_list": [
+     4177510704,
+     4176462128
+    ],
+    "maxDist": 12272.7
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "B_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "3648793904": [
+    4,
+    2
+   ],
+   "3753651504": [
+    4,
+    2
+   ]
+  },
+  "index": "PWSC016",
+  "level": 6,
+  "name": "TRE KRONOR",
+  "nation": "Europe",
+  "species": "Cruiser"
+ },
+ "4278138640": {
+  "components": {
+   "AB_ATBA": {
+    "ammo_list": [
+     4238328592
+    ]
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4240425744,
+     4239377168
+    ],
+    "maxDist": 15909.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "B_FireControl": {
+    "maxDistCoef": 1.1
+   }
+  },
+  "hulls": {
+   "4291571472": [
+    4,
+    2
+   ],
+   "4292620048": [
+    4,
+    2
+   ]
+  },
+  "index": "PHSB016",
+  "level": 6,
+  "name": "GROTE GEUS",
+  "nation": "Netherlands",
+  "species": "Battleship"
+ },
+ "4279121232": {
+  "components": {
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "AB2_FireControl": {
+    "maxDistCoef": 1.1
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4228890960
+    ],
+    "maxDist": 10180.0
+   }
+  },
+  "hulls": {
+   "4183567696": [
+    4,
+    2
+   ],
+   "4184616272": [
+    4,
+    2
+   ]
+  },
+  "index": "PVSD015",
+  "level": 5,
+  "name": "ANTIOQUIA",
+  "nation": "Pan_America",
+  "species": "Destroyer"
+ },
+ "4279153968": {
+  "components": {
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "AB2_FireControl": {
+    "maxDistCoef": 1.1
+   },
+   "AB_ATBA": {
+    "ammo_list": [
+     4108304688
+    ]
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4110401840,
+     4109353264
+    ],
+    "maxDist": 11818.0
+   }
+  },
+  "hulls": {
+   "4277939504": [
+    4,
+    2
+   ],
+   "4278988080": [
+    4,
+    2
+   ]
+  },
+  "index": "PWSC015",
+  "level": 5,
+  "name": "KRALJ PETAR I",
+  "nation": "Europe",
+  "species": "Cruiser"
+ },
+ "4280169808": {
+  "components": {
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "AB2_FireControl": {
+    "maxDistCoef": 1.1
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4224696656
+    ],
+    "maxDist": 9540.0
+   }
+  },
+  "hulls": {
+   "3870043472": [
+    4,
+    2
+   ],
+   "3871092048": [
+    4,
+    2
+   ]
+  },
+  "index": "PVSD014",
+  "level": 4,
+  "name": "SERRANO",
+  "nation": "Pan_America",
+  "species": "Destroyer"
+ },
+ "4280202544": {
+  "components": {
+   "AB1_FireControl": {
+    "maxDistCoef": 1.0
+   },
+   "AB2_FireControl": {
+    "maxDistCoef": 1.1
+   },
+   "AB_Artillery": {
+    "ammo_list": [
+     4107256112,
+     4106207536
+    ],
+    "maxDist": 11540.0
+   },
+   "A_ATBA": {
+    "ammo_list": [
+     4108304688
+    ]
+   }
+  },
+  "hulls": {
+   "4268502320": [
+    4,
+    2
+   ],
+   "4269550896": [
+    4,
+    2
+   ]
+  },
+  "index": "PWSC014",
+  "level": 4,
+  "name": "DRAGON",
+  "nation": "Europe",
+  "species": "Cruiser"
+ },
+ "4281218384": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4222599504
+    ],
+    "maxDist": 10070.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "4081855824": [
+    4,
+    2
+   ]
+  },
+  "index": "PVSD013",
+  "level": 3,
+  "name": "ALMTE. VILLAR",
+  "nation": "Pan_America",
+  "species": "Destroyer"
+ },
+ "4284364112": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4237279568
+    ],
+    "maxDist": 12680.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "4185664848": [
+    4,
+    2
+   ]
+  },
+  "index": "PVSD010",
+  "level": 10,
+  "name": "20 DE JULIO",
+  "nation": "Pan_America",
+  "species": "Destroyer"
+ },
+ "4284396848": {
+  "components": {
+   "A_Artillery": {
+    "ammo_list": [
+     4114596144,
+     4113547568
+    ],
+    "maxDist": 14700.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "3539742000": [
+    4,
+    2
+   ]
+  },
+  "index": "PWSC010",
+  "level": 10,
+  "name": "VANADIS",
+  "nation": "Europe",
+  "species": "Cruiser"
+ },
+ "4284430096": {
+  "components": {
+   "A_ATBA": {
+    "ammo_list": [
+     3329213200
+    ]
+   },
+   "A_Artillery": {
+    "ammo_list": [
+     3331310352,
+     3330261776
+    ],
+    "maxDist": 20500.0
+   },
+   "A_FireControl": {
+    "maxDistCoef": 1.0
+   }
+  },
+  "hulls": {
+   "4284231440": [
+    4,
+    2
+   ]
+  },
+  "index": "PHSB010",
+  "level": 10,
+  "name": "NEPTUNUS",
+  "nation": "Netherlands",
+  "species": "Battleship"
+ },
+ "4290000144": {
+  "components": {
+   "ATBADefault": {
+    "ammo_list": [
+     4165976336
+    ]
+   }
+  },
+  "hulls": {
+   "3866898416": [
+    4,
+    2
+   ]
+  },
+  "index": "PXSX004",
+  "level": 5,
+  "name": "ATLAS",
+  "nation": "Events",
+  "species": "Auxiliary"
+ }
+}
