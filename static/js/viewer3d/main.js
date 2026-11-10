@@ -7,6 +7,7 @@ import { Timeline } from './playback.js';
 import { EffectsManager } from './effects.js';
 import { buildCutList } from './cinematicPlanner.js';
 import { CinematicCameraController, ACTION_CUT_TYPES } from './cinematicCamera.js';
+import { CanvasRecorder, isRecordingSupported, fileExtensionForMimeType } from './recorder.js';
 import {
     OFFMAP_SENTINEL_X,
     OFFMAP_SENTINEL_Y,
@@ -40,6 +41,12 @@ const labelPlayerNameToggle = document.getElementById('labelPlayerNameToggle');
 const labelShipNameToggle = document.getElementById('labelShipNameToggle');
 const hpGaugeToggle = document.getElementById('hpGaugeToggle');
 const highlightNormalSpeedToggle = document.getElementById('highlightNormalSpeedToggle');
+const recordBtn = document.getElementById('recordBtn');
+const recordStartSelect = document.getElementById('recordStartSelect');
+const recordQualitySelect = document.getElementById('recordQualitySelect');
+const recordStatusText = document.getElementById('recordStatusText');
+const recordDownloadLink = document.getElementById('recordDownloadLink');
+const recordNote = document.getElementById('recordNote');
 
 function isWebGLAvailable() {
     try {
@@ -160,11 +167,18 @@ function resetToUpload() {
 }
 
 let animationHandle = null;
+// initViewer内で確立した録画の後片付け（録画中断・ObjectURL破棄・UIリセット）。
+// 「別のリプレイを読む」でビューアを畳む際に呼ぶ
+let recordingCleanup = null;
 
 function stopAnimationLoop() {
     if (animationHandle !== null) {
         cancelAnimationFrame(animationHandle);
         animationHandle = null;
+    }
+    if (recordingCleanup) {
+        recordingCleanup();
+        recordingCleanup = null;
     }
     if (canvasContainer.firstChild) {
         canvasContainer.innerHTML = '';
@@ -333,6 +347,135 @@ function initViewer(timeline, minimapImage) {
 
     applyFrame(0);
 
+    // ---- Phase 3: 録画（WebM書き出し） ----
+    // captureStream+MediaRecorderはリアルタイムキャプチャ（recorder.js冒頭コメント参照）。
+    // 録画中も再生速度・カメラモード・見せ場等速は既存UIの選択をそのまま尊重する
+    // （録画専用の別モードは作らない）
+    let recorder = null;
+    let recordingWallStart = 0;
+    let downloadUrl = null;
+
+    function resetRecordingUi() {
+        recordBtn.textContent = '● 録画開始';
+        recordBtn.classList.remove('btn-recording');
+        recordBtn.disabled = !isRecordingSupported();
+        recordStartSelect.disabled = false;
+        recordQualitySelect.disabled = false;
+        recordStatusText.classList.remove('recording');
+    }
+
+    function discardDownloadLink() {
+        if (downloadUrl) {
+            URL.revokeObjectURL(downloadUrl);
+            downloadUrl = null;
+        }
+        recordDownloadLink.classList.add('hidden');
+        recordDownloadLink.removeAttribute('href');
+    }
+
+    function startRecording() {
+        discardDownloadLink();
+        try {
+            recorder = new CanvasRecorder(renderer.domElement, {
+                videoBitsPerSecond: Number(recordQualitySelect.value),
+            });
+            recorder.start();
+        } catch (err) {
+            recorder = null;
+            recordStatusText.textContent = '録画を開始できません: ' + err.message;
+            return;
+        }
+        // 「先頭から」選択時、または既に終端にいる場合は先頭へ巻き戻してから録画再生する
+        if (recordStartSelect.value === 'start' || playback.time >= timeline.duration) {
+            playback.time = 0;
+            applyFrame(0);
+        }
+        recordingWallStart = performance.now();
+        playback.playing = true;
+        playPauseBtn.textContent = '一時停止';
+        recordBtn.textContent = '■ 録画停止';
+        recordBtn.classList.add('btn-recording');
+        recordStartSelect.disabled = true;
+        recordQualitySelect.disabled = true;
+        recordStatusText.classList.add('recording');
+        recordStatusText.textContent = '● 録画中 0:00';
+        // 録画中は「タブを見える状態に保つ」注記を強調表示する
+        recordNote.classList.add('recording-active');
+    }
+
+    // MediaRecorderの生出力はシーク用の索引を持たず（fragmented MP4）、多くのプレイヤーで
+    // シークバーが機能しないため、サーバのffmpegでストリームコピー（無劣化・一瞬）の
+    // 詰め直しを行う。失敗しても録画自体は失われないよう呼び出し側でフォールバックする
+    async function remuxRecording(blob, ext) {
+        const formData = new FormData();
+        formData.append('video_file', blob, `recording.${ext}`);
+        const res = await fetch('./api/remux', { method: 'POST', body: formData });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.blob();
+    }
+
+    async function stopRecording() {
+        if (!recorder) return;
+        const active = recorder;
+        recorder = null;
+        recordBtn.disabled = true;
+        recordStatusText.classList.remove('recording');
+        recordNote.classList.remove('recording-active');
+        recordStatusText.textContent = '録画データを書き出し中...';
+        try {
+            const blob = await active.stop();
+            const ext = fileExtensionForMimeType(active.mimeType);
+            recordStatusText.textContent = '変換中（シーク用の索引を作成しています）...';
+            let finalBlob = blob;
+            let remuxed = false;
+            try {
+                finalBlob = await remuxRecording(blob, ext);
+                remuxed = true;
+            } catch (err) {
+                console.warn('サーバ変換に失敗したため生の録画データで続行します:', err);
+            }
+            downloadUrl = URL.createObjectURL(finalBlob);
+            const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '_').slice(0, 15);
+            recordDownloadLink.href = downloadUrl;
+            recordDownloadLink.download = `wows3d_${timeline.meta.map}_${stamp}.${ext}`;
+            recordDownloadLink.textContent =
+                `${ext === 'mp4' ? 'MP4' : 'WebM'}をダウンロード (${(finalBlob.size / 1024 / 1024).toFixed(1)} MB)`;
+            recordDownloadLink.classList.remove('hidden');
+            recordStatusText.textContent = remuxed
+                ? '録画完了'
+                : '録画完了（サーバ変換に失敗したため、プレイヤーによってはシークできません）';
+        } catch (err) {
+            recordStatusText.textContent = '録画に失敗しました: ' + err.message;
+        }
+        resetRecordingUi();
+    }
+
+    resetRecordingUi();
+    discardDownloadLink();
+    if (isRecordingSupported()) {
+        recordStatusText.textContent = '';
+        recordBtn.onclick = () => {
+            if (recorder) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        };
+    } else {
+        recordStatusText.textContent = 'このブラウザは録画(MediaRecorder)に非対応です';
+    }
+
+    recordingCleanup = () => {
+        if (recorder) {
+            recorder.abort();
+            recorder = null;
+        }
+        discardDownloadLink();
+        recordStatusText.textContent = '';
+        recordNote.classList.remove('recording-active');
+        resetRecordingUi();
+    };
+
     let lastTs = null;
     function tick(ts) {
         if (lastTs === null) lastTs = ts;
@@ -344,7 +487,14 @@ function initViewer(timeline, minimapImage) {
             if (playback.time >= timeline.duration) {
                 playback.playing = false;
                 playPauseBtn.textContent = '再生';
+                // 終端に達したら録画を自動停止してダウンロードリンクを生成する
+                if (recorder) stopRecording();
             }
+        }
+
+        if (recorder) {
+            recordStatusText.textContent =
+                `● 録画中 ${formatTime((performance.now() - recordingWallStart) / 1000)}`;
         }
 
         // 毎フレーム再サンプルする（一時停止中も静止したposeへ収束させるため）。

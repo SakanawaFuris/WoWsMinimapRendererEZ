@@ -51,6 +51,20 @@ jobs:
           Copy-Item -Recurse -Force "replay_unpack_extra_15_3_0\scripts" "$dest153\"
           Write-Host "Copied 15_3_0 to: $dest153"
           Get-ChildItem $dest153 | Select-Object Name
+
+          $dest156 = Join-Path $base "15_6_0"
+          New-Item -ItemType Directory -Force -Path $dest156 | Out-Null
+          Copy-Item -Recurse -Force "replay_unpack_extra\*" "$dest156\"
+          Copy-Item -Recurse -Force "replay_unpack_extra_15_6_0\scripts" "$dest156\"
+          Write-Host "Copied 15_6_0 to: $dest156"
+          Get-ChildItem $dest156 | Select-Object Name
+
+          $dest157 = Join-Path $base "15_7_0"
+          New-Item -ItemType Directory -Force -Path $dest157 | Out-Null
+          Copy-Item -Recurse -Force "replay_unpack_extra\*" "$dest157\"
+          Copy-Item -Recurse -Force "replay_unpack_extra_15_7_0\scripts" "$dest157\"
+          Write-Host "Copied 15_7_0 to: $dest157"
+          Get-ChildItem $dest157 | Select-Object Name
         shell: pwsh
 
       - name: Write VERSION file

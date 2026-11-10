@@ -246,3 +246,27 @@ export const CINEMATIC_OCCLUSION_MAX_HEIGHT_MULT = 4; // 基準高さに対す�
 // ---- アクションカメラ（旧実装、2026-07-10にシネマティックカメラへ置き換え） ----
 // カメラモードは「固定俯瞰／シネマティック」の2本立てに整理されたため、
 // 重心追従のみを行う旧ACTION_CAM_*パラメータとactionCamera.jsは削除した。
+
+// ---- Phase 3: 録画（WebM書き出し）パラメータ ----
+
+// captureStreamに要求するフレームレート。実際のキャプチャはrAF（描画）駆動なので
+// これは上限の宣言であり、描画が60fpsに届かない環境ではその実フレームレートで録画される
+export const RECORDING_FPS = 60;
+
+// MediaRecorderに渡すMIMEタイプの優先順。Chrome 126以降はMediaRecorder自体が
+// MP4(H.264)コンテナのmux出力に対応しているため、まずMP4を試し、非対応ブラウザでは
+// WebM(vp9→vp8→無指定)へフォールバックする。muxerライブラリもWebCodecsも不要
+// （当初は「MP4化はWebCodecs+自前muxerが必要で制約超え」と判断してWebMのみだったが、
+// ネイティブ対応の実測確認(2026-07-11、Chrome 148でftyp/isomのMP4生成・尺メタデータ付きを
+// 確認)により方針転換）。MP4(H.264)はWebMより互換性が高く、こちらが本命
+export const RECORDING_MIME_CANDIDATES = [
+    'video/mp4;codecs=avc1', // H.264。プロファイルはブラウザ既定に任せる
+    'video/mp4',
+    'video/webm;codecs=vp9',
+    'video/webm;codecs=vp8',
+    'video/webm',
+];
+
+// 録画中にondataavailableでチャンク化する間隔(ms)。停止時に一括生成するより
+// 長尺録画でのメモリ挙動が安定する
+export const RECORDING_TIMESLICE_MS = 1000;

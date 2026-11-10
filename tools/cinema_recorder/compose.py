@@ -11,7 +11,12 @@ enable='between(t,開始,終了)'で連結して一括合成する。
 Usage:
   python tools/cinema_recorder/compose.py <cues.json> --video <raw.mp4> -o out.mp4
   python tools/cinema_recorder/compose.py <cues.json> --dummy -o out.mp4   # 検証用ダミー映像
-  追加オプション: --size 1280x720 --clip 120:180 (検証用に時間帯を切り出し)
+  追加オプション: --size 1280x720 --clip 120:180 (検証用に時間帯を切り出し、単位はリプレイ時刻)
+  追加オプション: --manifest <edl_manifest.json> (record_replay.pyの出力。録画は全編回しっぱなしで
+                  スナップショットジャンプのたびに実時間が飛ぶため、キュー/--clipのリプレイ時刻を
+                  マニフェストのmark_cut_start/mark_cut_endイベント(replayT↔wallT)で録画上の
+                  実時間に区分線形補間して再マップする。省略時はリプレイ時刻=映像時刻とみなす
+                  (Three.js側や等速録画を想定した従来動作)
 
 ffmpegバイナリは imageio_ffmpeg(venv) → PATH の順で探す。
 """
@@ -62,6 +67,50 @@ def find_ffmpeg():
         return imageio_ffmpeg.get_ffmpeg_exe()
     except ImportError:
         return "ffmpeg"
+
+
+def load_manifest_anchors(manifest_path):
+    """record_replay.pyのマニフェストから (replayT, wallT) のアンカー点列を作る(replayT昇順)。
+
+    mark_cut_start/mark_cut_endイベントは各カットのスナップショットジャンプ直後・
+    尺待機終了時に記録される。カット間(スナップショットジャンプ中)は実時間が
+    数秒飛ぶため、区分線形補間ではジャンプ区間もなだらかに繋いでしまうが、
+    テロップは各カットのreplayT区間内に収まる想定なので実用上問題ない。
+    """
+    with open(manifest_path, encoding="utf-8") as fp:
+        manifest = json.load(fp)
+    anchors = [
+        (e["replayT"], e["wallT"])
+        for e in manifest["events"]
+        if e["action"] in ("mark_cut_start", "mark_cut_end")
+    ]
+    anchors.sort(key=lambda a: a[0])
+    return anchors, manifest.get("videoFile")
+
+
+def remap_replay_to_video(anchors, t):
+    """アンカー点列を使い、リプレイ時刻tを録画映像上の時刻へ区分線形補間で変換する。
+
+    範囲外は両端の区間の傾きで線形外挿する。
+    """
+    if not anchors:
+        return t
+    if len(anchors) == 1:
+        rt0, wt0 = anchors[0]
+        return wt0 + (t - rt0)
+    if t <= anchors[0][0]:
+        (rt0, wt0), (rt1, wt1) = anchors[0], anchors[1]
+    elif t >= anchors[-1][0]:
+        (rt0, wt0), (rt1, wt1) = anchors[-2], anchors[-1]
+    else:
+        (rt0, wt0), (rt1, wt1) = anchors[0], anchors[-1]
+        for i in range(len(anchors) - 1):
+            if anchors[i][0] <= t <= anchors[i + 1][0]:
+                (rt0, wt0), (rt1, wt1) = anchors[i], anchors[i + 1]
+                break
+    if rt1 == rt0:
+        return wt0
+    return wt0 + (t - rt0) * (wt1 - wt0) / (rt1 - rt0)
 
 
 def subject_color(subj):
@@ -172,7 +221,9 @@ def main():
     ap.add_argument("--dummy", action="store_true", help="testsrc2のダミー映像で検証する")
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--size", default="1280x720")
-    ap.add_argument("--clip", help="検証用の切り出し 開始秒:終了秒 (例 120:180)")
+    ap.add_argument("--clip", help="検証用の切り出し 開始秒:終了秒 (例 120:180、単位はリプレイ時刻)")
+    ap.add_argument("--manifest", help="record_replay.pyが出力したマニフェストJSON。"
+                     "指定するとキュー/--clipの時刻(リプレイ時刻)を録画映像の実時間へ再マップする")
     args = ap.parse_args()
 
     with open(args.cues, encoding="utf-8") as fp:
@@ -181,14 +232,26 @@ def main():
     duration = float(cue_doc["source"]["durationSeconds"])
     w, h = (int(v) for v in args.size.split("x"))
 
+    anchors = []
+    video_path = args.video
+    if args.manifest:
+        anchors, manifest_video = load_manifest_anchors(args.manifest)
+        if not video_path and manifest_video:
+            video_path = manifest_video
+
+    def to_video_t(replay_t):
+        return remap_replay_to_video(anchors, replay_t) if anchors else replay_t
+
     clip_start, clip_end = 0.0, duration
     if args.clip:
         clip_start, clip_end = (float(v) for v in args.clip.split(":"))
+    clip_start_v, clip_end_v = to_video_t(clip_start), to_video_t(clip_end)
 
     ffmpeg = find_ffmpeg()
     workdir = tempfile.mkdtemp(prefix="cinema_compose_")
 
-    # 1) キューごとにテロップPNGを描画
+    # 1) キューごとにテロップPNGを描画(キュー時刻はリプレイ時刻→映像時刻に再マップしてから
+    #    クリップ開始を引いて、ffmpeg入力(クリップ後)上の相対時刻にする)
     overlays = []  # (png_path, t_start, t_end, cx_ratio, cy_ratio)
     for i, cue in enumerate(cues):
         if cue["tEnd"] < clip_start or cue["t"] > clip_end:
@@ -200,17 +263,19 @@ def main():
         img, cx, cy = renderer(cue, w, h)
         png = os.path.join(workdir, f"cue_{i:03d}_{cue['kind']}.png")
         img.save(png)
-        overlays.append((png, cue["t"] - clip_start, cue["tEnd"] - clip_start, cx, cy))
+        t0 = max(0.0, to_video_t(cue["t"]) - clip_start_v)
+        t1 = max(t0, to_video_t(cue["tEnd"]) - clip_start_v)
+        overlays.append((png, t0, t1, cx, cy))
 
     # 2) ffmpegフィルタグラフを構築(入力0=映像、以降テロップPNG)
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error"]
     if args.dummy:
         cmd += ["-f", "lavfi", "-i",
-                f"testsrc2=size={w}x{h}:rate=30:duration={clip_end - clip_start}"]
-    elif args.video:
+                f"testsrc2=size={w}x{h}:rate=30:duration={clip_end_v - clip_start_v}"]
+    elif video_path:
         if args.clip:
-            cmd += ["-ss", str(clip_start), "-to", str(clip_end)]
-        cmd += ["-i", args.video]
+            cmd += ["-ss", str(clip_start_v), "-to", str(clip_end_v)]
+        cmd += ["-i", video_path]
     else:
         ap.error("--video か --dummy のどちらかが必要")
 
@@ -231,7 +296,10 @@ def main():
     cmd += ["-filter_complex", filter_graph, "-map", f"[{prev}]" if filter_parts else "0:v",
             "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", args.out]
 
-    print(f"overlays={len(overlays)} clip={clip_start}:{clip_end} ffmpeg={ffmpeg}")
+    clip_desc = f"{clip_start}:{clip_end}"
+    if anchors:
+        clip_desc += f" (video {clip_start_v:.2f}:{clip_end_v:.2f} via --manifest)"
+    print(f"overlays={len(overlays)} clip={clip_desc} ffmpeg={ffmpeg}")
     result = subprocess.run(cmd)
     if result.returncode != 0:
         print("ffmpeg failed", file=sys.stderr)

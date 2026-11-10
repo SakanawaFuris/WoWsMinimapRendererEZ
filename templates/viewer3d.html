@@ -74,6 +74,23 @@
                 <label class="label-toggle"><input type="checkbox" id="labelShipNameToggle" checked>艦名</label>
                 <label class="label-toggle"><input type="checkbox" id="hpGaugeToggle" checked>HPゲージ</label>
             </div>
+            <div class="recording-controls">
+                <span class="label-toggle-title">録画:</span>
+                <button id="recordBtn" class="btn btn-secondary">● 録画開始</button>
+                <select id="recordStartSelect" class="speed-select" title="録画の開始位置">
+                    <option value="start" selected>先頭から</option>
+                    <option value="current">現在位置から</option>
+                </select>
+                <select id="recordQualitySelect" class="speed-select" title="録画画質（ビットレート）">
+                    <option value="8000000">画質: 8 Mbps</option>
+                    <option value="16000000" selected>画質: 16 Mbps</option>
+                    <option value="32000000">画質: 32 Mbps</option>
+                </select>
+                <span id="recordStatusText" class="record-status"></span>
+                <a id="recordDownloadLink" class="btn btn-primary hidden" download>ダウンロード</a>
+            </div>
+            <p id="recordNote" class="record-note">録画はリアルタイム方式です（再生した実時間ぶん時間がかかります）。再生速度・カメラモード・見せ場等速は現在の選択がそのまま録画に反映されます。<br>
+            <strong>録画中はこのタブが画面に見えている状態を保ってください。タブの切り替え・ウィンドウの最小化・他のウィンドウで完全に覆うと描画が止まり、録画も止まります</strong>（ブラウザの仕様です。ウィンドウが画面のどこかに見えてさえいれば、フォーカスが他の作業にあっても録画は続きます）。</p>
         </div>
     </div>
 

@@ -27,6 +27,12 @@ python tools/cinema_recorder/win/record_replay.py work/edl.json --replay xxx.wow
 
 # 5) テロップ・ロゴを焼き込んで完成(検証はダミー映像でも可: --dummy)
 venv_linux/bin/python tools/cinema_recorder/compose.py work/cues.json --video raw.mp4 -o final.mp4
+
+# 5b) 録画を全編回しっぱなしにした場合(4のマニフェスト付き実行)は --manifest を足す。
+#     キュー/--clipのリプレイ時刻を、マニフェストのカット境界(replayT↔wallT)を使って
+#     録画映像の実時間へ区分線形補間で再マップする
+venv_linux/bin/python tools/cinema_recorder/compose.py work/cues.json --video raw.mp4 \
+    --manifest work/edl_manifest.json -o final.mp4
 ```
 
 ## ファイル構成

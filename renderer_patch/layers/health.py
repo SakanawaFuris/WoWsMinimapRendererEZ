@@ -130,14 +130,32 @@ class LayerHealthBase(LayerBase):
                 ((0, 0), (mask_hp_img_w, mask_hp_img.width)), fill="black"
             )
 
-            if regen := ship.consumables_state.get(9, None):
-                _, count, _, _ = regen
+            # 回復(応急修理班/RegenCrew)のconsumable IDは艦ごとに異なる(多くは8, 9等)。
+            # ID固定だと別アビリティを参照してKeyError(regenerationHPSpeed)になるため、
+            # regenerationHPSpeedを持つアビリティからconsumable IDを動的に特定する。
+            heal_id = None
+            heal_name = None
+            id_to_subtype = ability.get("id_to_subtype", {})
+            id_to_index = ability.get("id_to_index", {})
+            for _cid, _idx in id_to_index.items():
+                _nm = f"{_idx}.{id_to_subtype.get(_cid)}"
+                _entry = ability.get(_nm)
+                if isinstance(_entry, dict) and "regenerationHPSpeed" in _entry:
+                    heal_id = _cid
+                    heal_name = _nm
+                    break
+
+            if heal_id is not None and (
+                regen := ship.consumables_state.get(heal_id, None)
+            ):
+                if isinstance(regen, dict):
+                    ctx = regen.get('lifecycleDump', {}).get('contextDump', {})
+                    count = ctx.get('numConsumables', 0)
+                else:
+                    _, count, _, _ = regen
                 if count:
-                    subtype = ability["id_to_subtype"][9]
-                    index = ability["id_to_index"][9]
-                    name = f"{index}.{subtype}"
-                    wt = ability[name]["workTime"]
-                    rhs = ability[name]["regenerationHPSpeed"]
+                    wt = ability[heal_name]["workTime"]
+                    rhs = ability[heal_name]["regenerationHPSpeed"]
                     maxHeal = floor(wt) * rhs * self._player.max_health
                     canHeal = (
                         ship.regeneration_health

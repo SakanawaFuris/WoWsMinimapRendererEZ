@@ -646,6 +646,61 @@ def serve_minimap(map_name):
     except Exception:
         return jsonify({'error': 'マップ画像が見つかりません'}), 404
 
+@app.route('/api/remux', methods=['POST'])
+def remux_recording():
+    """3Dビューアの録画（MediaRecorder出力）をシーク可能な形に詰め直して返す。
+
+    ChromeのMediaRecorderが出力するMP4はfragmented MP4（moof/mdat分割）で、
+    moovにシーク用のサンプルテーブル索引（stss等）が無いため多くのプレイヤーで
+    シークバーが機能しない。ffmpegのストリームコピー（-c copy、再エンコードなしで
+    無劣化・一瞬）により正規のプログレッシブMP4へ変換する。WebM（フォールバック録画）も
+    同様にcues/durationが補完されるので受け付ける。
+    """
+    from flask import after_this_request
+    import imageio_ffmpeg
+
+    if 'video_file' not in request.files:
+        return jsonify({'error': 'ファイルが選択されていません'}), 400
+
+    file = request.files['video_file']
+    is_mp4 = (file.mimetype or '').startswith('video/mp4') or file.filename.endswith('.mp4')
+    ext = '.mp4' if is_mp4 else '.webm'
+
+    src = tempfile.NamedTemporaryFile(delete=False, suffix=ext)
+    file.save(src.name)
+    src.close()
+    dst_path = src.name + '.fixed' + ext
+
+    @after_this_request
+    def _cleanup(response):
+        for p in (src.name, dst_path):
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+        return response
+
+    cmd = [imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-i', src.name, '-c', 'copy']
+    if is_mp4:
+        # moovを先頭へ移動（ダウンロード後の再生開始とシークが速くなる）。
+        # movflagsはmp4/mov muxer専用オプションのためwebmには付けない
+        cmd += ['-movflags', '+faststart']
+    cmd.append(dst_path)
+
+    try:
+        result = subprocess.run(cmd, capture_output=True, timeout=600)
+    except subprocess.TimeoutExpired:
+        return jsonify({'error': '変換がタイムアウトしました'}), 500
+    if result.returncode != 0 or not os.path.exists(dst_path):
+        return jsonify({'error': '変換に失敗しました'}), 500
+
+    return send_file(
+        dst_path,
+        mimetype='video/mp4' if is_mp4 else 'video/webm',
+        as_attachment=True,
+        download_name=f'remuxed{ext}',
+    )
+
 def open_browser():
     """ブラウザを自動的に開く"""
     webbrowser.open('http://localhost:5000')
