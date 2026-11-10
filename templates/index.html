@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
     <script>var SOCKET_IO_PATH = '{{ socket_io_path or "/socket.io" }}';</script>
+    <script>var MINIMAP_SERVER_MODE = {{ 'true' if server_mode else 'false' }};</script>
 </head>
 <body>
     <div class="container">

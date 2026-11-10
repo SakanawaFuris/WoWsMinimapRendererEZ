@@ -32,11 +32,16 @@ else:
 # リバースプロキシ経由で動作する場合のサブパス設定
 # 例: MINIMAP_SUBPATH=/apps/minimap-renderer
 SUBPATH = os.environ.get('MINIMAP_SUBPATH', '')
+# サーバーモード（宅内サーバーで systemd から動かすとき）。
+# venv はデプロイのたびに作り直されて www-data からは書き込めないので、
+# 画面からのゲームバージョン更新（/api/update）は使わず、Windows で repo を更新して push する。
+SERVER_MODE = bool(SUBPATH)
 
 app = Flask(__name__,
             template_folder=os.path.join(BASE_DIR, 'templates'),
             static_folder=os.path.join(BASE_DIR, 'static'))
-app.config['SECRET_KEY'] = 'your-secret-key-here'
+# サーバーでは shared/env の MINIMAP_SECRET_KEY を使う（EXE・開発時は従来どおりの固定値）
+app.config['SECRET_KEY'] = os.environ.get('MINIMAP_SECRET_KEY') or 'your-secret-key-here'
 # 動画は実行ファイルと同じ場所に保存（書き込み可能）
 app.config['UPLOAD_FOLDER'] = os.path.join(EXE_DIR, 'videos')
 # タイムラインJSON（3Dビューア用）も実行ファイルと同じ場所に保存
@@ -301,6 +306,11 @@ def check_update():
 @app.route('/api/update', methods=['POST'])
 def apply_update():
     """不足しているゲームバージョンファイルをダウンロードして更新"""
+    if SERVER_MODE:
+        return jsonify({
+            'status': 'error',
+            'message': 'サーバーでは画面からの更新は使えません。Windows で更新して push してください',
+        }), 403
     local_versions = get_local_versions()
     remote_versions, error = get_remote_versions()
     if error:
@@ -349,7 +359,7 @@ def get_update_status():
 @app.route('/')
 def index():
     """メイン画面を表示"""
-    return render_template('index.html', socket_io_path=_socketio_path)
+    return render_template('index.html', socket_io_path=_socketio_path, server_mode=SERVER_MODE)
 
 @app.route('/viewer3d')
 def viewer3d():

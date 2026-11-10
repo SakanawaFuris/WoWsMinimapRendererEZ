@@ -207,6 +207,11 @@ async function checkForUpdates() {
         // 更新がある場合
         if (data.has_update) {
             const latest = data.latest_remote ? data.latest_remote.replace(/_/g, '.') : '?';
+            // サーバーでは画面から更新しない（案内とボタンは出さず、帯で知らせるだけ）
+            if (typeof MINIMAP_SERVER_MODE !== 'undefined' && MINIMAP_SERVER_MODE) {
+                setUpdateStatus('update-available', `上流に新バージョン対応あり (最新: ${latest})。Windows で更新して push してください`);
+                return;
+            }
             setUpdateStatus('update-available', `新バージョン対応あり (最新: ${latest})`);
             updateMessage.textContent = `新しいゲームバージョン対応が利用可能です: ${data.missing_versions.map(v => v.replace(/_/g, '.')).join(', ')}`;
             updateBanner.classList.remove('hidden');
