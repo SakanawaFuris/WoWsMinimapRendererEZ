@@ -1,3 +1,5 @@
+import logging
+
 import numpy as np
 
 from typing import Optional
@@ -9,6 +11,8 @@ from math import floor
 
 from .counter import X_POS as COUNTERS_POS
 
+
+LOGGER = logging.getLogger("renderer")
 
 CENTER = (800 + COUNTERS_POS) // 2
 SKILLS_ORDER = [
@@ -100,14 +104,24 @@ class LayerHealthBase(LayerBase):
         suffix_fg = "_h"
         suffix_bg = "_h_bg" if ship.is_alive else "_h_bgdead"
 
-        bg_bar = self._renderer.resman.load_image(
-            f"{info['index']}{suffix_bg}.png", nearest=False, path="ship_bars"
-        )
+        # 新しい艦の画像（ship_bars）が無いときは、体力バーだけ描かずに動画は作り続ける。
+        # 足すときは tools/extract_scripts.py --ship-bars でクライアントから取り出す。
+        try:
+            bg_bar = self._renderer.resman.load_image(
+                f"{info['index']}{suffix_bg}.png", nearest=False, path="ship_bars"
+            )
+            fg_bar = self._renderer.resman.load_image(
+                f"{info['index']}{suffix_fg}.png", nearest=False, path="ship_bars"
+            )
+        except FileNotFoundError:
+            if not getattr(self, "_warned_no_bar", False):
+                self._warned_no_bar = True
+                LOGGER.warning(
+                    f"[ship_bars skip] {info['index']} の体力バー画像が無いので、体力バーを描きません"
+                )
+            return
         bg_bar = self._add_padding(bg_bar)
 
-        fg_bar = self._renderer.resman.load_image(
-            f"{info['index']}{suffix_fg}.png", nearest=False, path="ship_bars"
-        )
         fg_bar = self._add_padding(fg_bar)
         fg_bar = fg_bar.resize(bg_bar.size, Image.Resampling.LANCZOS)
 

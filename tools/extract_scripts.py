@@ -195,7 +195,58 @@ def extract_map(client_dir, map_name, out_root):
     raise FileNotFoundError('map %s not found in any spaces_*.idx' % map_name)
 
 
+def extract_ship_bars(client_dir, current_dir, out_dir):
+    """体力バーの画像（gui/ship_bars/*.png）のうち、current_dir に無いものを out_dir に取り出す。
+    current_dir は今の renderer/resources/ship_bars を手元に写したもの。
+    新しい艦の画像が無いと、その艦に乗ったリプレイで動画の生成が失敗する
+    （renderer/layers/health.py が <index>_h.png・_h_bg.png・_h_bgdead.png を読む）。
+    出力先例: renderer_patch/resources/ship_bars/
+    """
+    bin_dir = os.path.join(client_dir, 'bin')
+    build = max((d for d in os.listdir(bin_dir) if d.isdigit()), key=int)
+    idx_path = os.path.join(bin_dir, build, 'idx', 'gui.idx')
+    pkg_dir = os.path.join(client_dir, 'res_packages')
+    prefix = 'gui/ship_bars/'
+    have = set(os.listdir(current_dir))
+    resources, volumes, files, full_path = parse_idx(idx_path)
+    hits = []
+    for fi in files:
+        rid = fi['resource_id']
+        if rid not in resources:
+            continue
+        p = full_path(rid)
+        if p.startswith(prefix) and p.endswith('.png') and os.path.basename(p) not in have:
+            hits.append((p, fi))
+    os.makedirs(out_dir, exist_ok=True)
+    vol_name = next(iter(volumes.values()))
+    with open(os.path.join(pkg_dir, vol_name), 'rb') as fp:
+        for p, fi in hits:
+            fp.seek(fi['offset'])
+            raw = fp.read(fi['size'])
+            if fi['comp'] == 0 and fi['size'] == fi['unpacked']:
+                out = raw
+            else:
+                try:
+                    out = zlib.decompress(raw)
+                except Exception:
+                    out = zlib.decompress(raw, -15)
+            if len(out) != fi['unpacked']:
+                print('  WARN size mismatch %s: %d != %d' % (p, len(out), fi['unpacked']))
+            with open(os.path.join(out_dir, os.path.basename(p)), 'wb') as w:
+                w.write(out)
+    print('client build: %s' % build)
+    print('extracted %d ship bars (current has %d) from %s -> %s'
+          % (len(hits), len(have), os.path.basename(idx_path), out_dir))
+    return len(hits)
+
+
 def main():
+    if len(sys.argv) >= 4 and sys.argv[1] == '--ship-bars':
+        # python tools/extract_scripts.py --ship-bars <client_dir> <今の ship_bars> [out_dir]
+        client_dir, current_dir = sys.argv[2], sys.argv[3]
+        out_dir = sys.argv[4] if len(sys.argv) > 4 else 'renderer_patch/resources/ship_bars'
+        extract_ship_bars(client_dir, current_dir, out_dir)
+        return
     if len(sys.argv) >= 3 and sys.argv[1] == '--map':
         # python tools/extract_scripts.py --map <MapName> <client_dir> <out_dir>
         map_name, client_dir = sys.argv[2], sys.argv[3]
@@ -207,6 +258,7 @@ def main():
         print('usage:')
         print('  scripts: python tools/extract_scripts.py <client_dir> <out_scripts_dir> [prefix]')
         print('  map:     python tools/extract_scripts.py --map <MapName> <client_dir> [out_dir]')
+        print('  bars:    python tools/extract_scripts.py --ship-bars <client_dir> <今の ship_bars> [out_dir]')
         print('  例(scripts): python tools/extract_scripts.py '
               '/home/huris_w/share/wows_client/World_of_Warships replay_unpack_extra_15_7_0/scripts')
         print('  例(map):     python tools/extract_scripts.py --map 58_RidgeNew '
